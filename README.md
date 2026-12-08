@@ -2,22 +2,102 @@
 
 Dr. Dipl.-Ing. Seraphim Amvrazis
 
-> **At a glance.** A 3-D segmentation pipeline for papyrus surfaces in micro-CT, from data to an offline Kaggle
+<p align="center">
+  <img src="docs/slides/img/task_ct.png" width="320" alt="CT slice through a carbonised Herculaneum scroll">
+  <img src="docs/slides/img/task_label.png" width="320" alt="The same slice with the labelled papyrus surfaces">
+</p>
+<p align="center"><sub>A micro-CT slice through a carbonised Herculaneum scroll (left) and its labelled papyrus surfaces
+(right). Each volume is 320³ voxels; the sheets are 1.5 to 2.2 voxels thick, bend and touch. Data: Vesuvius Challenge –
+Surface Detection.</sub></p>
+
+> **At a glance.** A 3-D segmentation pipeline for papyrus surfaces in micro-CT, from raw volumes to an offline Kaggle
 > submission. Package 1, own models only, scored **0.61368** on the private leaderboard (public 0.58107). That is
-> equivalent to rank 11 of 1,391; it was a late submission, made after the competition closed, so it is not ranked.
-> The post-processing contains the 1st-place team's 2×2×2 plug lookup table (Apache-2.0), credited, and the encoder
-> was initialised from the OpenMind MAE checkpoint (CC-BY-4.0). The 1st-place private score is 0.62702.
->
-> What is new here is mostly the analysis, not the network:
-> - an exact topology counter that matches the official scorer's counts in seconds instead of minutes, which
->   shows that most scored tunnels come from the scorer's own blanking of unlabelled voxels;
-> - sheet-wise labels, after finding that the usual hole fill merges sheets in 18 of 22 validation labels;
-> - validation on two whole held-out scrolls with a sealed reserve, which exposed a one-voxel offset on unseen scrolls;
-> - decision rules written down before their results, with a bar sized by measured seed noise.
->
-> Start with the [white paper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) or the
-> [slides](docs/slides/slides.pdf). How the work was done, including the AI tools used, is described under
-> [How this was built](#how-this-was-built).
+> equivalent to **rank 11 of 1,391**; it was a late submission, made after the competition closed, so it is not
+> ranked. The post-processing contains the 1st-place team's 2×2×2 plug lookup table (Apache-2.0), credited, and the
+> encoder was initialised from the OpenMind MAE checkpoint (CC-BY-4.0). The 1st-place private score is 0.62702.
+
+## What makes this project different
+
+The network is a standard nnU-Net, on purpose: the competition's winners showed that it works for this task. The
+contribution is in measuring the problem precisely and in deciding honestly.
+
+| | What we did | What it showed |
+|---|---|---|
+| 🔬 **Reverse-engineered the metric** | An exact topology counter (Betti numbers per octant) whose counts match the official scorer's, in seconds instead of minutes | Most scored topology is created by the scorer itself: blanking unlabelled voxels turns a median of **14** tunnels per volume into **115**. That explains why label-free post-processing barely moves the score |
+| 🏷️ **Audited the labels** | Checked the hole-filling convention other participants proposed (3×3×3 closing) | It merges neighbouring sheets in **18 of 22** validation labels, so we rebuilt the labels sheet by sheet and scored every candidate on three label versions |
+| 🧪 **Validated on unseen scrolls** | Held out two whole scrolls; kept 7 volumes sealed and opened them once, after the freeze | A **one-voxel offset** on unseen scrolls that in-sample scores hide |
+| 📏 **Decisions sized by noise** | Three identical runs gave the seed noise (SE ≈ 0.0045); every rule was written down with a time before its result | A training change had to gain **+0.0089** and be better on at least 14 of 22 volumes. Most ideas failed, and the failures are reported |
+| ⚡ **Efficient training** | A self-supervised pretrained encoder and the winners' recipe, on one laptop GPU and one A100 | Within **0.013** of 1st place with a fraction of the winners' compute |
+| 📦 **Reproducible delivery** | An offline Kaggle notebook that checks weights, code and wheels by SHA-256, with a time guard; a one-command test kit | The test kit reproduces the validation scores within 0.001 for packages 1 and 2 |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["786 CT volumes<br/>6 scrolls"] --> B["Split by scroll<br/>4 train · 2 held out<br/>7 sealed"]
+    B --> C["nnU-Net ResEnc-L<br/>encoder from OpenMind MAE"]
+    C --> D["4,000 epochs at 128³<br/>+ fine-tunes at 192³ / 256³"]
+    D --> E["Weight averaging<br/>EMA · snapshots · WiSE"]
+    E --> F["Two-model ensemble"]
+    F --> G["Post-processing<br/>hysteresis · components<br/>majority filter · plug table"]
+    G --> H["Offline Kaggle notebook<br/>SHA-256 checked"]
+    H --> I(["Official v15 score"])
+```
+
+Every choice in that chain went through the same loop:
+
+```mermaid
+flowchart LR
+    I1["Idea"] --> R["Rule written down<br/>with a time, before the run"]
+    R --> X["Run"]
+    X --> S["Official scorer on<br/>22 held-out volumes"]
+    S --> P{"Paired rule:<br/>gain above the noise bar,<br/>broad, both scrolls?"}
+    P -- yes --> K["Kept"]
+    P -- no --> N["Dropped, and reported"]
+    K --> L[("Decision log")]
+    N --> L
+```
+
+<p align="center"><img src="docs/figures/pipeline.png" width="900" alt="Training and inference pipeline"></p>
+
+## Results in pictures
+
+<p align="center"><img src="docs/slides/img/review_panel_final.jpg" width="640" alt="Label, error map of package 1 and error map of M7"></p>
+<p align="center"><sub>Volume 2770853879, the median volume of scroll 44430, which package 1 never saw. Columns: label,
+error map of package 1, error map of M7 (the 1st-place model, which trained on this volume). Cyan: surface found;
+orange: extra surface (false positive); yellow: missed surface; purple: unlabelled, ignored by the score.</sub></p>
+
+<p align="center"><img src="docs/figures/per_volume.png" width="560" alt="Official score per validation volume"></p>
+<p align="center"><sub>The official score on every validation volume. Hollow markers are in-sample; M7 trained on all
+22 volumes, so its scores here are optimistic. The gap is largest on the unseen scroll 44430.</sub></p>
+
+<p align="center"><img src="docs/figures/training_curve.png" width="560" alt="Training curves"></p>
+<p align="center"><sub>Training of the 128³ model over 4,000 epochs and of the 192³ fine-tune: loss, pseudo-Dice
+and learning rate.</sub></p>
+
+## Where this opens doors
+
+The hard part of this task, finding thin, touching surfaces in noisy 3-D scans and getting their connectivity right,
+appears in many fields. The code and the methods carry over directly:
+
+| Field | Thin-structure problem | What transfers |
+|---|---|---|
+| Medical imaging | vessels, airways, cortical surfaces, retinal layers | topology-aware scoring, nnU-Net with a self-supervised encoder, label audits |
+| Industrial and materials CT | battery separators and electrodes, fibre composites, cracks, porous media | thin-sheet segmentation, component repair, exact Betti-number analysis |
+| Electron microscopy | cell membranes and neurites in connectomics | merges and splits measured exactly, not estimated |
+| Geoscience | fault and horizon surfaces in 3-D seismic | surface extraction from noisy volumes |
+| Cultural heritage | virtual unwrapping of scrolls, books and bindings | the full pipeline, from CT to surfaces |
+| Any applied ML team | deciding what really works | noise-sized decision rules, sealed reserves, reproducible offline packages |
+
+**Skills shown:** 3-D deep learning (nnU-Net, self-supervised initialisation, EMA and weight interpolation),
+topology and metric analysis, experiment design and statistics, GPU training at scale (laptop, cloud A100, Colab),
+offline deployment under time and memory limits, and a full write-up with a white paper and slides.
+
+Start with the [white paper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) or the
+[slides](docs/slides/slides.pdf). How the work was done, including the AI tools used, is described under
+[How this was built](#how-this-was-built).
+
+## Technical details
 
 Code for the Kaggle code competition *Vesuvius Challenge – Surface Detection*: find the recto papyrus surface in
 CT volumes of carbonised Herculaneum scrolls. The competition metric (v15) is

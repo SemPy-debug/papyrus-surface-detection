@@ -1,0 +1,249 @@
+{
+  "label": "p1-1205",
+  "mode": "SEALED",
+  "role": "P2",
+  "n": 7,
+  "started_utc": "2026-12-05T13:22:37Z",
+  "finished_utc": "2026-12-05T13:43:00Z",
+  "run": "20261205T130127Z",
+  "stage": "<home>/vesuvius-work/kaggle/stage-p1-1205",
+  "results": "<project-drive>/runs/sealed7/p1-1205",
+  "asset_zip_sha256": "3cc591a864359d73d88e2b1a4fc95ccc6804ff72ab5d37b65f04ff65d6529734",
+  "weights_key": "239fef61cb828ebb2dc32f67d83a8695aa68d573632ddbd0a3f021e23dd254db+e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727",
+  "in_sample": false,
+  "note": "",
+  "frozen_basis": "frozen-packages file <home>/vesuvius-work/scratch/audit7/frozen_packages.tsv (sha256 4090a6c352320ff540a7579dfe97f70144e33e90c96a9d1e535816310117d6e0)",
+  "means": {
+    "raw": {
+      "v15": 0.46141152328215623,
+      "topo": 0.13348636274810935,
+      "sdice": 0.6499468812829379,
+      "voi": 0.5539548743105575
+    },
+    "closed": {
+      "v15": 0.46457614389818264,
+      "topo": 0.13330242168513587,
+      "sdice": 0.6496578235334329,
+      "voi": 0.5634433690169722
+    }
+  },
+  "per_volume": [
+    {
+      "id": "535029841",
+      "scroll_id": "44430",
+      "shape": "320x320x320",
+      "raw_v15": 0.41632152093990615,
+      "raw_topo": 0.01358181989780097,
+      "raw_sdice": 0.6134076935457972,
+      "raw_voi": 0.5644408063701052,
+      "closed_v15": 0.41600860916725724,
+      "closed_topo": 0.013048147603743327,
+      "closed_sdice": 0.6131282444668493,
+      "closed_voi": 0.5642836552078199
+    },
+    {
+      "id": "2517705156",
+      "scroll_id": "44430",
+      "shape": "256x256x256",
+      "raw_v15": 0.5624496783533506,
+      "raw_topo": 0.15700244422486867,
+      "raw_sdice": 0.8741784611175256,
+      "raw_voi": 0.5982470962707311,
+      "closed_v15": 0.5637760266411179,
+      "closed_topo": 0.16175619304517,
+      "closed_sdice": 0.8738171960244174,
+      "closed_voi": 0.598323286054345
+    },
+    {
+      "id": "2669341205",
+      "scroll_id": "44430",
+      "shape": "320x320x320",
+      "raw_v15": 0.5429810229702186,
+      "raw_topo": 0.4703312704768839,
+      "raw_sdice": 0.6158537625690462,
+      "raw_voi": 0.532379499794249,
+      "closed_v15": 0.5503013739857261,
+      "closed_topo": 0.4954013715207745,
+      "closed_sdice": 0.6155482805085862,
+      "closed_voi": 0.5321116124328243
+    },
+    {
+      "id": "3049591468",
+      "scroll_id": "44430",
+      "shape": "256x256x256",
+      "raw_v15": 0.44982144056871093,
+      "raw_topo": 0.110719131614654,
+      "raw_sdice": 0.6416193070959841,
+      "raw_voi": 0.5486826960020579,
+      "closed_v15": 0.4552566058547727,
+      "closed_topo": 0.0948528386106849,
+      "closed_sdice": 0.6411798958869029,
+      "closed_voi": 0.578250830603289
+    },
+    {
+      "id": "3060150865",
+      "scroll_id": "44430",
+      "shape": "320x320x320",
+      "raw_v15": 0.4056690066768188,
+      "raw_topo": 0.04277954133107018,
+      "raw_sdice": 0.5733863157133071,
+      "raw_voi": 0.5489998107938292,
+      "closed_v15": 0.40516359461461293,
+      "closed_topo": 0.04109009607831289,
+      "closed_sdice": 0.573395272497876,
+      "closed_voi": 0.5489949154767498
+    },
+    {
+      "id": "3866421231",
+      "scroll_id": "44430",
+      "shape": "384x384x384",
+      "raw_v15": 0.45040448379201986,
+      "raw_topo": 0.01749933838217221,
+      "raw_sdice": 0.7222610496892685,
+      "raw_voi": 0.5496094711032119,
+      "closed_v15": 0.459638053453235,
+      "closed_topo": 0.01523340147293551,
+      "closed_sdice": 0.7219419995193862,
+      "closed_voi": 0.5782523805130547
+    },
+    {
+      "id": "4107199299",
+      "scroll_id": "44430",
+      "shape": "320x320x320",
+      "raw_v15": 0.40223350967406857,
+      "raw_topo": 0.1224909933093155,
+      "raw_sdice": 0.5089215792496357,
+      "raw_voi": 0.5353247398397182,
+      "closed_v15": 0.40188874357055626,
+      "closed_topo": 0.11173490346432974,
+      "closed_sdice": 0.5085938758300125,
+      "closed_voi": 0.5438869028307226
+    }
+  ],
+  "inference": {
+    "cases": 7,
+    "mirror_cases": 7,
+    "empty_fallbacks": 0,
+    "seconds": 484.8,
+    "volumes": [
+      {
+        "id": "535029841",
+        "shape": [
+          320,
+          320,
+          320
+        ],
+        "seconds": 94.7,
+        "mirror": true,
+        "empty_fallback": false
+      },
+      {
+        "id": "2517705156",
+        "shape": [
+          256,
+          256,
+          256
+        ],
+        "seconds": 22.3,
+        "mirror": true,
+        "empty_fallback": false
+      },
+      {
+        "id": "2669341205",
+        "shape": [
+          320,
+          320,
+          320
+        ],
+        "seconds": 89.9,
+        "mirror": true,
+        "empty_fallback": false
+      },
+      {
+        "id": "3049591468",
+        "shape": [
+          256,
+          256,
+          256
+        ],
+        "seconds": 36.2,
+        "mirror": true,
+        "empty_fallback": false
+      },
+      {
+        "id": "3060150865",
+        "shape": [
+          320,
+          320,
+          320
+        ],
+        "seconds": 91.1,
+        "mirror": true,
+        "empty_fallback": false
+      },
+      {
+        "id": "3866421231",
+        "shape": [
+          384,
+          384,
+          384
+        ],
+        "seconds": 60.1,
+        "mirror": true,
+        "empty_fallback": false
+      },
+      {
+        "id": "4107199299",
+        "shape": [
+          320,
+          320,
+          320
+        ],
+        "seconds": 90.5,
+        "mirror": true,
+        "empty_fallback": false
+      }
+    ]
+  },
+  "timing": {
+    "wall_seconds": {
+      "score_lock_wait": 0.0,
+      "replay": 508.0,
+      "replay_inner": "8:27.62",
+      "hole_filling": 7.1,
+      "score_raw": 352.2,
+      "score_raw_inner": "5:51.93",
+      "score_closed": 350.7,
+      "score_closed_inner": "5:50.46",
+      "total": 1223.5
+    },
+    "peak_rss_kb_largest_process": {
+      "replay": 7059948,
+      "hole_filling": 835128,
+      "metric_raw": 8969828,
+      "metric_closed": 8965920
+    },
+    "system_min_mem_available_mib": 15061,
+    "gpu_peak_memory_used_mib": 5646,
+    "samples": 480
+  },
+  "metric": {
+    "evaluator": "Official Kaggle Vesuvius Metric Resources",
+    "resource_version": 15,
+    "resources_sha256": "b6088be4a8361bce9819c6e7b9d7c6e92055fbe2648f136c5cca853cbf4f2a32",
+    "adapter_sha256": "c576f6d6375b3face9e5c111c2933c0e38f330c4a643a76b691a1562bcf85880",
+    "native_extension_sha256": "72c278815a893e1aedd7a160980bbd756adbd21d155277d613ae7a6cd662324c",
+    "topology_tiling": [
+      2,
+      2,
+      2
+    ]
+  },
+  "package_score": {
+    "role": "P2",
+    "in_sample": false,
+    "V15_RAW": "0.4614",
+    "V15_CLOSED": "0.4646"
+  },
+  "paper_values": "see ../reserve_status.json, the only source of RESERVE_V15_RAW / RESERVE_V15_CLOSED, SEALED7_V15_P1 / SEALED7_V15_P2, RESERVE_STATUS and RESERVE_AUDIT"
+}

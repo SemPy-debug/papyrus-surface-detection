@@ -1,0 +1,10 @@
+{
+ "requested": 4,
+ "largest_volume_voxels": 32768000,
+ "bytes_per_scorer_estimate": 5570560000,
+ "mem_available_bytes": 98058575872,
+ "memory_cap": 12,
+ "use": 4,
+ "fits": true,
+ "measured_utc": "2026-12-05T15:19:25Z"
+}

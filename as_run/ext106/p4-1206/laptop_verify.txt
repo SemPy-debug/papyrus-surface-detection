@@ -1,0 +1,1 @@
+2026-12-07 14:11:56 CET laptop copy: sha256sum -c RESULTS.sha256 OK (279 files)

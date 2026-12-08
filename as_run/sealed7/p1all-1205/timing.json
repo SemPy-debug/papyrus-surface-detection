@@ -1,0 +1,22 @@
+{
+  "wall_seconds": {
+    "score_lock_wait": 0.0,
+    "replay": 555.6,
+    "replay_inner": "9:14.98",
+    "hole_filling": 9.9,
+    "score_raw": 344.1,
+    "score_raw_inner": "5:43.84",
+    "score_closed": 347.1,
+    "score_closed_inner": "5:46.86",
+    "total": 1264.8
+  },
+  "peak_rss_kb_largest_process": {
+    "replay": 7060036,
+    "hole_filling": 833000,
+    "metric_raw": 9031916,
+    "metric_closed": 9054232
+  },
+  "system_min_mem_available_mib": 15135,
+  "gpu_peak_memory_used_mib": 10856,
+  "samples": 497
+}

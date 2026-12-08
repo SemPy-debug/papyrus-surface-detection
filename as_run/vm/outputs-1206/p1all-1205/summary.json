@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "note": "",
+  "tolerance": 0.001,
+  "comparisons": 44,
+  "outside_tolerance": 0,
+  "volumes": 22,
+  "means": {
+    "hole-filled": {
+      "composite": 0.5432752073048346,
+      "toposcore": 0.23529709111701455,
+      "surface_dice": 0.795946777131829,
+      "voi_score": 0.5545848799245428
+    },
+    "raw": {
+      "composite": 0.5443091459503919,
+      "toposcore": 0.24598920818821524,
+      "surface_dice": 0.7963522599642726,
+      "voi_score": 0.5479688357326625
+    }
+  },
+  "expected": "configs/expected_scores.csv",
+  "plan": {
+    "models": [
+      {
+        "sha256": "e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727",
+        "fold": "1",
+        "weight": 0.5
+      },
+      {
+        "sha256": "b7a017dfa582d8493f263b7884493f290ba7f60238b1c089cc21b8bfc94502c3",
+        "fold": "2",
+        "weight": 0.5
+      }
+    ],
+    "step": 0.5,
+    "mirror": true,
+    "fusion": "prob",
+    "postprocess": {
+      "dust_after": 2000,
+      "fill3d": false,
+      "lut_plug": true,
+      "median_iter": 9,
+      "min_size": 2000,
+      "plane_fill": false,
+      "plane_max_hole": 400,
+      "plane_min_prob": 0.0,
+      "plane_tile": 64,
+      "plug6": false,
+      "t_high": 0.5,
+      "t_low": 0.3
+    }
+  },
+  "overrides": {},
+  "timing_seconds": {
+    "plan": 9.0,
+    "inputs": 0.0,
+    "labels": 29.0,
+    "inference": 867.0,
+    "scores": 425.0
+  }
+}

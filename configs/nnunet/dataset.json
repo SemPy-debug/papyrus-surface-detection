@@ -1,0 +1,14 @@
+{
+  "name": "Papyrus",
+  "channel_names": {
+    "0": "microCT"
+  },
+  "labels": {
+    "background": 0,
+    "surface": 1,
+    "ignore": 2
+  },
+  "numTraining": 770,
+  "file_ending": ".tif",
+  "overwrite_image_reader_writer": "Tiff3DIO"
+}

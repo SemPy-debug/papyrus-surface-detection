@@ -1,0 +1,258 @@
+{
+  "evaluator": "Official Kaggle Vesuvius Metric Resources",
+  "resource_version": 15,
+  "resource_url": "https://www.kaggle.com/datasets/sohier/vesuvius-metric-resources/versions/15",
+  "resources_sha256": "b6088be4a8361bce9819c6e7b9d7c6e92055fbe2648f136c5cca853cbf4f2a32",
+  "parameters": {
+    "dims": [
+      0,
+      1,
+      2
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "surface_tolerance": 2.0,
+    "voi_connectivity": 26,
+    "voi_transform": "one_over_one_plus",
+    "voi_alpha": 0.3,
+    "combine_weights": [
+      0.3,
+      0.35,
+      0.35
+    ],
+    "fg_threshold": null,
+    "ignore_label": 2,
+    "ignore_mask": null
+  },
+  "adapter_sha256": "c576f6d6375b3face9e5c111c2933c0e38f330c4a643a76b691a1562bcf85880",
+  "native_extension_sha256": "72c278815a893e1aedd7a160980bbd756adbd21d155277d613ae7a6cd662324c",
+  "topology_tiling": [
+    2,
+    2,
+    2
+  ],
+  "split": "val",
+  "number_of_volumes": 7,
+  "per_volume": [
+    {
+      "id": "535029841",
+      "scroll_id": "44430",
+      "composite": 0.41600860916725724,
+      "toposcore": 0.013048147603743327,
+      "surface_dice": 0.6131282444668493,
+      "voi_score": 0.5642836552078199,
+      "voi_split": 1.472483414739267,
+      "voi_merge": 1.101377803053821,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 14,
+          "predicted": 1089,
+          "truth": 16
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 1300,
+          "truth": 0
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 49.51,
+      "cache_hit": false,
+      "receipt_key": "f12737ce2df79172fa85e05e71cacb03897671af0cef87ebebdfc9ffa394ba5a"
+    },
+    {
+      "id": "2517705156",
+      "scroll_id": "44430",
+      "composite": 0.5637760266411179,
+      "toposcore": 0.16175619304517,
+      "surface_dice": 0.8738171960244174,
+      "voi_score": 0.598323286054345,
+      "voi_split": 1.1450102358943832,
+      "voi_merge": 1.0927806223695498,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 9,
+          "predicted": 51,
+          "truth": 10
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 20,
+          "truth": 0
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 23.5,
+      "cache_hit": false,
+      "receipt_key": "83968ac0c54f328f119f76b8a09b2e04f8b6c1f99109c5f78411978378686f62"
+    },
+    {
+      "id": "2669341205",
+      "scroll_id": "44430",
+      "composite": 0.5503013739857261,
+      "toposcore": 0.4954013715207745,
+      "surface_dice": 0.6155482805085862,
+      "voi_score": 0.5321116124328243,
+      "voi_split": 1.6351492064346345,
+      "voi_merge": 1.2958673737647792,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 19,
+          "predicted": 20,
+          "truth": 20
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 18,
+          "truth": 0
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 52.58,
+      "cache_hit": false,
+      "receipt_key": "9fa730004e94be5886af40b9667620846657545ec8e18ddd25780e4e74e1b62d"
+    },
+    {
+      "id": "3049591468",
+      "scroll_id": "44430",
+      "composite": 0.4552566058547727,
+      "toposcore": 0.0948528386106849,
+      "surface_dice": 0.6411798958869029,
+      "voi_score": 0.578250830603289,
+      "voi_split": 1.4137476557370747,
+      "voi_merge": 1.0174301139325355,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 10,
+          "predicted": 91,
+          "truth": 16
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 11,
+          "truth": 6
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 25.43,
+      "cache_hit": false,
+      "receipt_key": "f7ff534476fc2f7fb86b2ed1a923a8177cb03f60c8d38c038496f7e56e01eccb"
+    },
+    {
+      "id": "3060150865",
+      "scroll_id": "44430",
+      "composite": 0.40516359461461293,
+      "toposcore": 0.04109009607831289,
+      "surface_dice": 0.573395272497876,
+      "voi_score": 0.5489949154767498,
+      "voi_split": 1.7172053481928926,
+      "voi_merge": 1.0211629670011566,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 10,
+          "predicted": 237,
+          "truth": 10
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 269,
+          "truth": 10
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 49.81,
+      "cache_hit": false,
+      "receipt_key": "c522d2043e872ea41842f41a7be59a81cd3c2be1642d4bb429f591ecce16b440"
+    },
+    {
+      "id": "3866421231",
+      "scroll_id": "44430",
+      "composite": 0.459638053453235,
+      "toposcore": 0.01523340147293551,
+      "surface_dice": 0.7219419995193862,
+      "voi_score": 0.5782523805130547,
+      "voi_split": 1.4582627947992979,
+      "voi_merge": 0.9728995240527197,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 8,
+          "predicted": 522,
+          "truth": 11
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 103,
+          "truth": 5
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 87.71,
+      "cache_hit": false,
+      "receipt_key": "b26b665bb645a5fc33797a4df6258851d6281241768f3b8218f42cb603d91a75"
+    },
+    {
+      "id": "4107199299",
+      "scroll_id": "44430",
+      "composite": 0.40188874357055626,
+      "toposcore": 0.11173490346432974,
+      "surface_dice": 0.5085938758300125,
+      "voi_score": 0.5438869028307226,
+      "voi_split": 1.5062392198721963,
+      "voi_merge": 1.2891525842901752,
+      "topology_by_dimension": {
+        "0": {
+          "matched": 12,
+          "predicted": 87,
+          "truth": 22
+        },
+        "1": {
+          "matched": 0,
+          "predicted": 136,
+          "truth": 24
+        },
+        "2": {
+          "matched": 0,
+          "predicted": 0,
+          "truth": 0
+        }
+      },
+      "elapsed_seconds": 57.73,
+      "cache_hit": false,
+      "receipt_key": "f9ab8cec13358a8885df31d6e029312a83df912b09d7331c17db8adf96046851"
+    }
+  ],
+  "means": {
+    "composite": 0.46457614389818264,
+    "toposcore": 0.13330242168513587,
+    "surface_dice": 0.6496578235334329,
+    "voi_score": 0.5634433690169722
+  },
+  "process_peak_rss_mib": 8755.8
+}

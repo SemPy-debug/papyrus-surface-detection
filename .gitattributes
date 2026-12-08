@@ -1,0 +1,29 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.env text eol=lf
+*.sha256 text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.pptx binary
+
+# Byte copies that keep their original CRLF line endings, so that a clone matches the SHA-256 in MANIFEST.md
+as_run/weekend/scores/weekend_scores.csv -text -eol
+docs/figures/per_volume.csv -text -eol
+docs/figures/review-final/hole-filled/volumes.csv -text -eol
+docs/figures/review-final/raw/volumes.csv -text -eol
+docs/figures/training_curve.csv -text -eol
+docs/figures/validation_trend.csv -text -eol
+kaggle/prepare_v174_projected_wheelhouse.py -text -eol
+nnunet_comparison/__init__.py -text -eol
+nnunet_comparison/m7_stage.py -text -eol
+nnunet_comparison/requirements.txt -text -eol
+nnunet_comparison/tiffio.py -text -eol
+pytest.ini -text -eol
+scrollsurf/__init__.py -text -eol
+scrollsurf/data.py -text -eol

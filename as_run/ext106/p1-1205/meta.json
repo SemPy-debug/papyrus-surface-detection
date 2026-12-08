@@ -1,0 +1,24 @@
+{
+ "label": "p1-1205",
+ "mode": "real",
+ "attempt": 1,
+ "run": "/root/vesuvius-work/ext106/p1-1205",
+ "host": "training-vm",
+ "started_utc": "2026-12-05T15:55:49Z",
+ "workers_for_106": 4,
+ "stage_dir": "/root/vesuvius-work/kaggle-test/stage-p1-1205",
+ "replay_script_sha256": "24372a43cc784efa91d92f00a12c9ece89c1f09a0a61b3fb4856872805668e54",
+ "kit_dir": "/root/vesuvius-work/ext106/p1-1205/kit",
+ "kit_sha256": {
+  "ext106_helper.py": "4c30c447b66ea61e61e5b55f9cd3d130be66e72a601d5d36f9d4bad87a0a4392",
+  "ext106_vm.sh": "a871f6d4d890730ecb81b4121a382877bc2fef77eb878c2e091a4c976772abe3",
+  "frozen_gate.txt": "77bd6e12436d4c4ec9b468b9846972e4b1dce49755f28c3da6860702597408c4",
+  "make_closed_labels.py": "db9f967c32d4c95c58193693debb4f5f5a25a35946b5919395f34686764f4a82",
+  "metric_root/scrollsurf/__init__.py": "7a5f3bb21fa98c7861b16f64a0a4abbc4426c6d21d3ec2ac7c1eefbe00136655",
+  "metric_root/scrollsurf/data.py": "47d4cd5d98f929d7115be1e55eed17352b28f770fca6ed5b62764dc24105ba44",
+  "metric_root/scrollsurf/evaluate.py": "c8b63f275d16ac90fe7544b2eeab62fcd9fdd2401d24ba92d2bc22d9f24b09e4",
+  "metric_root/tools/setup_metric_v15.sha256": "b6088be4a8361bce9819c6e7b9d7c6e92055fbe2648f136c5cca853cbf4f2a32"
+ },
+ "gpu_at_start": "NVIDIA A100-SXM4-80GB, 24960 MiB, 81920 MiB, 98 %",
+ "policy": "report-only: never used for training, tuning or selection; one run per label (a technical retry is a new attempt folder, the failed one stays on record)"
+}

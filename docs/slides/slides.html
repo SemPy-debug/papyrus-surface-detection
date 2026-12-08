@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Dr. Dipl.-Ing. Seraphim Amvrazis">
+<title>Finding papyrus surfaces in micro-CT</title>
+<!--
+  Deck source. Build the PDF with: python docs/slides/build_slides.py --values docs/slides/values.json --strict --out docs/slides/slides.pdf (without --values: a draft with the placeholders highlighted)
+  One <section class="slide"> per page (1280 x 720 px = 13.33 x 7.5 in, 16:9). {{KEY}} marks a number or text that
+  is filled in after the final results (see notes.md, "Placeholders"). <figure class="chart" data-chart="..."> is
+  drawn by build_slides.py from sourced data. Speaker notes: notes.md.
+-->
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #191919;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section.slide { position: relative; width: 1280px; height: 720px; padding: 34px 56px 0 56px; overflow: hidden;
+                background: #ffffff; break-after: page; page-break-after: always; }
+section.slide:last-of-type { break-after: auto; page-break-after: auto; }
+@media screen { body { background: #8a8f94; } section.slide { margin: 24px auto; box-shadow: 0 2px 12px rgba(0,0,0,.35); } }
+
+.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #1b64be; font-weight: 600;
+          margin: 0 0 6px 0; }
+.kicker::before { content: ""; display: inline-block; width: 22px; height: 3px; background: #257de0;
+                  vertical-align: middle; margin: -2px 10px 0 0; }
+h2 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 20px 0; color: #0f1f29; }
+h3 { font-size: 18px; line-height: 1.3; font-weight: 600; margin: 0 0 4px 0; color: #0f1f29; }
+p { font-size: 19px; line-height: 1.4; margin: 0 0 8px 0; }
+ul { margin: 0; padding-left: 22px; }
+li { font-size: 19px; line-height: 1.38; margin: 0 0 10px 0; }
+li::marker { color: #257de0; }
+b { font-weight: 600; color: #0f1f29; }
+code { font-family: Consolas, "Courier New", monospace; font-size: .9em; background: #f1f4f6; padding: 0 3px;
+       border-radius: 3px; }
+sub { font-size: .7em; }
+.small li, .small p { font-size: 17.5px; }
+.note { font-size: 14.5px; line-height: 1.38; color: #555; margin-top: 6px; }
+.lead { font-size: 18.5px; font-weight: 600; color: #0f1f29; margin-bottom: 8px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: start; }
+.stack > * + * { margin-top: 12px; }
+.card { background: #f4f6f8; border-radius: 10px; padding: 12px 18px 13px 18px; }
+.card p, .card li { font-size: 16.5px; line-height: 1.38; margin: 0; }
+.card ul li { margin-bottom: 4px; }
+.callout { background: #fff4ec; border-left: 4px solid #f47230; border-radius: 0 10px 10px 0; padding: 12px 18px 13px 18px; }
+.callout p { font-size: 16.5px; line-height: 1.38; margin: 0; }
+.chart-title { font-size: 15.5px; font-weight: 600; color: #0f1f29; margin: 0 0 8px 0; line-height: 1.3; }
+figure { margin: 0; }
+figure.chart svg { display: block; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+
+table.t { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.34; font-variant-numeric: tabular-nums; }
+table.t th { text-align: left; font-weight: 600; color: #0f1f29; background: #eef2f5; padding: 7px 10px;
+             border-bottom: 1px solid #c2c2c2; vertical-align: bottom; }
+table.t td { padding: 7px 10px; border-bottom: 1px solid #e7e7e7; vertical-align: top; }
+table.t td.num, table.t th.num { text-align: right; white-space: nowrap; }
+table.kv th { width: 134px; background: none; border-bottom: 1px solid #e7e7e7; vertical-align: top; }
+table.t tr.ref td { color: #555; }
+table.fixed { table-layout: fixed; }
+
+mark.ph { background: #fff1b8; color: #6b4e00; border: 1px dashed #d9a400; border-radius: 4px; padding: 0 4px;
+          font-family: Consolas, "Courier New", monospace; font-size: .84em; white-space: nowrap; }
+table.t mark.ph { font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
+.figbox { border: 2px dashed #c2c2c2; border-radius: 10px; display: flex; flex-direction: column;
+          align-items: center; justify-content: center; text-align: center; color: #555; font-size: 16px; padding: 16px; }
+.figbox:has(img) { border: none; padding: 0; }
+.figbox img { max-width: 100%; max-height: 100%; display: block; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+       border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.tag.used { background: #e3f4e6; color: #0b5c18; }
+.tag.no { background: #fde8e8; color: #9b1f1f; }
+
+.foot { position: absolute; left: 56px; right: 56px; bottom: 14px; display: flex; justify-content: space-between;
+        align-items: flex-end; gap: 28px; font-size: 12.5px; line-height: 1.3; color: #666; }
+.foot .num { white-space: nowrap; }
+.layout-flag { position: absolute; left: 0; right: 0; top: 0; background: #dc3c3d; color: #fff; z-index: 50;
+               font: 600 14px "Segoe UI", Arial, sans-serif; padding: 4px 12px; }
+
+/* title slide */
+.title-slide { padding: 0; }
+.title-slide .title-text { position: absolute; left: 64px; top: 150px; width: 600px; }
+.title-slide h1 { font-size: 48px; line-height: 1.12; font-weight: 600; margin: 0 0 18px 0; color: #0f1f29; }
+.title-slide .subtitle { font-size: 22px; line-height: 1.4; color: #333; margin: 0 0 40px 0; }
+.title-slide .author { font-size: 22px; font-weight: 600; color: #0f1f29; margin: 0 0 4px 0; }
+.title-slide .date { font-size: 18px; color: #555; margin: 0; }
+.title-slide .title-img { position: absolute; right: 56px; top: 92px; width: 500px; }
+.title-slide .title-img img { width: 500px; height: 500px; display: block; border-radius: 10px; }
+.title-slide .title-img .note { margin-top: 8px; }
+
+/* task slide */
+.pair { display: flex; gap: 16px; }
+.pair figure { width: 252px; }
+.pair img { width: 252px; height: 252px; display: block; border-radius: 6px; image-rendering: pixelated; }
+.pair figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 15px; color: #333; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.formula { font-size: 18px; font-weight: 600; color: #0f1f29; background: #eef4fc; border-radius: 10px;
+           padding: 12px 16px; margin-bottom: 14px; white-space: nowrap; }
+.term { border-left: 3px solid #c2c2c2; padding: 2px 0 2px 14px; margin-bottom: 12px; }
+.term p { font-size: 16.5px; line-height: 1.38; margin: 0; }
+
+/* approach slide */
+.lanes > .lane { display: flex; align-items: stretch; gap: 0; margin-bottom: 12px; }
+.lane-name { width: 84px; flex: none; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+             color: #1b64be; display: flex; align-items: center; }
+.box { flex: 1; background: #f4f6f8; border-radius: 9px; padding: 10px 14px; font-size: 16.5px; line-height: 1.34;
+       display: flex; align-items: center; }
+.arrow { flex: none; width: 30px; display: flex; align-items: center; justify-content: center; color: #8a949b; font-size: 20px; }
+.shipped { font-size: 17.5px; margin: 8px 0 16px 84px; color: #333; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-left: 84px; }
+
+/* visual-check slide */
+.panel-head { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 3px; font-size: 14.5px; color: #191919;
+              text-align: center; margin: 0 0 4px 0; }
+img.panel { width: 560px; display: block; border-radius: 4px; }
+
+/* rules slide */
+.tiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.tile { background: #f4f6f8; border-radius: 10px; padding: 10px 16px; }
+.tile .v { font-size: 30px; font-weight: 600; color: #0f1f29; line-height: 1.2; }
+.tile .l { font-size: 15px; color: #555; line-height: 1.32; margin-top: 2px; }
+
+/* results */
+.ph-banner { font-size: 15px; color: #6b4e00; background: #fff8d6; border: 1px dashed #d9a400; border-radius: 8px;
+             padding: 6px 12px; margin: -6px 0 14px 0; }
+
+/* credits */
+.credits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px; }
+.credits div { font-size: 15.5px; line-height: 1.38; border-top: 1px solid #e7e7e7; padding-top: 7px; }
+.credits b { display: block; font-size: 16.5px; margin-bottom: 1px; }
+</style>
+</head>
+<body>
+
+<!-- 1 ============================================================ title -->
+<section class="slide title-slide free" id="s-title">
+  <div class="title-text">
+    <p class="kicker">Vesuvius Challenge · Surface Detection</p>
+    <h1>Finding papyrus surfaces in micro-CT</h1>
+    <p class="subtitle">An nnU-Net with a self-supervised encoder for the Vesuvius Challenge – Surface Detection task,
+      trained at scale and selected on two held-out scrolls</p>
+    <p class="author">Dr. Dipl.-Ing. Seraphim Amvrazis</p>
+    <p class="date">8 December 2026</p>
+  </div>
+  <div class="title-img">
+    <img src="img/task_ct.png" alt="CT slice through a carbonised papyrus scroll">
+    <p class="note">CT slice of validation volume 3978531923 (scroll 53997). Data: Vesuvius Challenge – Surface Detection.</p>
+  </div>
+  <div class="foot"><span class="src"></span><span class="num"></span></div>
+</section>
+
+<!-- 2 ============================================================ task and metric -->
+<section class="slide" id="s-task">
+  <p class="kicker">Problem</p>
+  <h2>Segment every papyrus surface as a thin 3-D sheet</h2>
+  <div class="cols" style="grid-template-columns: 520px 1fr;">
+    <div>
+      <div class="pair">
+        <figure><img src="img/task_ct.png" alt="CT slice"><figcaption>CT</figcaption></figure>
+        <figure><img src="img/task_label.png" alt="CT slice with label"><figcaption>Label</figcaption></figure>
+      </div>
+      <div class="legend">
+        <span><i style="background:#f47230"></i>surface (class 1)</span>
+        <span><i style="background:#8c8c8c"></i>background near the traced sheets (0)</span>
+        <span><i style="background:#5a80aa"></i>unlabelled: ignored by the score (2)</span>
+      </div>
+      <p class="note">Validation volume 3978531923 (scroll 53997), slice z = 160 of 320. Most volumes are 320³ voxels.</p>
+    </div>
+    <div>
+      <div class="formula">v15 = 0.30 · TopoScore + 0.35 · Surface Dice<sub> τ = 2</sub> + 0.35 · VOI score</div>
+      <div class="term"><h3>TopoScore</h3><p>Betti matching in each of the 8 octants: components, tunnels and cavities;
+        an F1 per dimension, weights 0.34 / 0.33 / 0.33, empty dimensions left out. Punishes fragments, holes and bridges.</p></div>
+      <div class="term"><h3>Surface Dice, τ = 2 voxels</h3><p>Share of the predicted and the true surface that lies within
+        2 voxels of the other. Punishes misplaced and missing surface.</p></div>
+      <div class="term"><h3>VOI score = 1 / (1 + 0.3 · VOI)</h3><p>Variation of information between the 26-connected sheet
+        labellings. Punishes merged and split sheets.</p></div>
+      <p class="note">Before scoring, unlabelled voxels and a 3-voxel shell on every face are set to background in both
+        prediction and label.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Metric: official v15 code (topological-metrics-kaggle with Betti-Matching-3D). Data: Vesuvius Challenge – Surface Detection (Kaggle). White paper, Section 1.</span><span class="num"></span></div>
+</section>
+
+<!-- 3 ============================================================ metric forensics -->
+<section class="slide" id="s-forensics">
+  <p class="kicker">Problem · what the score rewards</p>
+  <h2>Reading the scorer: where the points are lost</h2>
+  <div class="cols" style="grid-template-columns: 1fr 430px;">
+    <div class="stack">
+      <div class="card"><h3>1 · An empty dimension is free only if the prediction is empty too</h3>
+        <p>With no true tunnel in an octant, p predicted tunnels score 0.5 / (p + 0.5): one tunnel 0.33, five 0.09.
+        Reference model, 13 volumes: 1,359 predicted against 37 true tunnels. One volume’s TopoScore rose from 0.491
+        to 0.909 when its 31 tunnels disappeared.</p></div>
+      <div class="card"><h3>2 · Foreground is 6-connected</h3>
+        <p>Voxels that touch only at an edge or a corner are not connected for the scorer, and the background passes
+        between them. Thin oblique sheets are full of such contacts: spurious tunnels and splits. The 1st-place
+        2×2×2 plug table repairs them.</p></div>
+      <div class="card"><h3>3 · The scorer’s own blanking creates topology</h3>
+        <p>49–92% of each volume is unlabelled and set to background. This cuts predicted sheets into fragments that
+        no test-time method can see.</p></div>
+      <div class="card"><h3>4 · VOI is mostly sheet thickness</h3>
+        <p>Predictions hold 1.07–1.27 times the label’s voxels. A model with errors only at the sheet edges reproduces
+        the VOI score within 0.005 in 8 of 13 volumes.</p></div>
+    </div>
+    <div>
+      <figure class="chart" data-chart="voxel_contact"></figure>
+      <p class="note" style="margin-top: 14px;">Screening tool: an exact counter of components, tunnels and cavities per
+        octant (<code>topo_proxy.py</code>) matches the official persistence pairs in seconds instead of minutes.
+        Every decision still uses the official scorer.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Reference model: M7 checkpoint (1st-place team, Apache-2.0) on the 13 volumes of scroll 53997, on which it was trained. White paper, Sections 1 and 4.</span><span class="num"></span></div>
+</section>
+
+<!-- 4 ============================================================ data and split -->
+<section class="slide" id="s-data">
+  <p class="kicker">Data · validation design</p>
+  <h2>Validation on two scrolls that training never sees</h2>
+  <div class="cols" style="grid-template-columns: 600px 1fr;">
+    <div>
+      <figure class="chart" data-chart="split_bars"></figure>
+      <p class="note">786 active training volumes from six scrolls (the competition’s train.csv lists 806; 20 are
+        deprecated).</p>
+    </div>
+    <div>
+      <ul class="small">
+        <li><b>Train</b> on 757 volumes of four scrolls. <b>Validate</b> on 22 volumes of two other scrolls (13 of
+          53997, 9 of 44430). <b>Seal</b> 7 volumes of 44430 for one final audit: {{RESERVE_AUDIT}}.</li>
+        <li><b>Exception:</b> package 1’s 192³ member was retrained after the selection on 770 volumes, adding the 13
+          of scroll 53997, so for package 1 only the 9 + 7 volumes of scroll 44430 are unseen.</li>
+        <li><b>Why by scroll:</b> volumes of one scroll share papyrus texture and sheet geometry, so a random split
+          leaks them into validation and overstates the score.</li>
+        <li><b>Use:</b> 4 fixed volumes for checks during training; all 22 for every final choice.</li>
+        <li><b>Cost:</b> the held-out scrolls are the two smallest (29 of 786 volumes), so the validation set is small,
+          and the scroll mix of the hidden test set is unknown.</li>
+        <li><b>Reference model:</b> M7 was trained on all 786 volumes, so its scores here are in-sample. It is never
+          used to select our model.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Section 2.1. Scroll counts: project split <code>configs/splits/split.csv</code>, built from the competition’s train.csv.</span><span class="num"></span></div>
+</section>
+
+<!-- 5 ============================================================ approach -->
+<section class="slide" id="s-approach">
+  <p class="kicker">Method · overview</p>
+  <h2>One strong network, trained long, chosen only on held-out scrolls</h2>
+  <div class="lanes">
+    <div class="lane"><div class="lane-name">Train</div>
+      <div class="box">OpenMind MAE-pretrained ResEnc-L encoder</div><div class="arrow">→</div>
+      <div class="box">nnU-Net 3d_fullres, 128³ patches, cross-entropy + Dice, 4,000 epochs, weight EMA</div><div class="arrow">→</div>
+      <div class="box">Fine-tune with larger patches: 192³ (256³ candidate), 250 epochs</div></div>
+    <div class="lane"><div class="lane-name">Select</div>
+      <div class="box">Candidates: EMA, last and averaged weights; mirroring; ensembles</div><div class="arrow">→</div>
+      <div class="box">Official v15 on the 22 held-out volumes, hole-filled and raw labels</div><div class="arrow">→</div>
+      <div class="box">Rules written before the results, sized by seed noise</div></div>
+    <div class="lane"><div class="lane-name">Infer</div>
+      <div class="box">Sliding window: Gaussian weights, step 0.5, mirroring</div><div class="arrow">→</div>
+      <div class="box">Hysteresis 0.5 / 0.3 → dust removal → majority filter → plug table → dust</div><div class="arrow">→</div>
+      <div class="box">Offline Kaggle notebook: 2× T4, at most 9&nbsp;h</div></div>
+  </div>
+  <p class="shipped"><b>Shipped:</b> {{FINAL_MODEL}} · post-processing {{FINAL_PP_CONFIG}}</p>
+  <div class="principles">
+    <div class="card"><h3>Sample efficiency first</h3><p>At the start: one laptop GPU and a few days, hence the pretrained encoder.</p></div>
+    <div class="card"><h3>Then scale</h3><p>On an A100 80 GB VM: the winners’ 4,000-epoch budget and larger patches.</p></div>
+    <div class="card"><h3>Measure, then decide</h3><p>Official scorer, paired per-volume comparisons, rules written before the results.</p></div>
+  </div>
+  <div class="foot"><span class="src">White paper, Sections 3, 5 and 6; decision log (3–5 Dec).</span><span class="num"></span></div>
+</section>
+
+<!-- 6 ============================================================ SSL initialisation -->
+<section class="slide" id="s-ssl">
+  <p class="kicker">Method · initialisation</p>
+  <h2>Start from a self-supervised encoder, not from random weights</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>What</h3><p>The OpenMind masked-autoencoder ResEnc-L encoder (Wald et al., CVPR 2025;
+        checkpoint MIC-DKFZ/SSL3D-checkpoints, CC-BY-4.0). All 448 encoder tensors load; the decoder starts from
+        random weights.</p></div>
+      <div class="card"><h3>Why</h3><p>When we chose it, the only GPU was a laptop GPU and the budget a few days. The
+        authors report that an MAE-pretrained ResEnc-L fine-tuned for 150 nnU-Net epochs outperforms a randomly
+        initialised one trained for the standard 1,000.</p></div>
+      <div class="card"><h3>How</h3><p>A 30-epoch linear learning-rate warm-up keeps the first large SGD steps from
+        erasing the pretrained features; poly decay from 0.01 follows.</p></div>
+    </div>
+    <div class="stack">
+      <div class="callout"><h3>Caveat</h3><p>The encoder was pretrained on brain MRI, not on papyrus CT, and we ran no
+        random-initialisation control. Its benefit on this task is assumed, not measured; it is the first item under
+        next steps.</p></div>
+      <div class="card"><h3>Other options we had</h3>
+        <ul>
+          <li>Random initialisation, the nnU-Net default: it needs more epochs than the first days allowed.</li>
+          <li>Self-supervised pretraining on unlabelled scroll CT: days of GPU time before any supervised training.</li>
+          <li>Another public 3-D encoder pretrained with a different pretext task.</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Section 3.2. Wald et al., “Revisiting MAE pre-training for 3D medical image segmentation”, CVPR 2025.</span><span class="num"></span></div>
+</section>
+
+<!-- 7 ============================================================ training at scale -->
+<section class="slide" id="s-training">
+  <p class="kicker">Method · training</p>
+  <h2>Training at scale: the winners’ 4,000-epoch budget on one A100</h2>
+  <div class="cols" style="grid-template-columns: 1fr 520px; column-gap: 36px;">
+    <table class="t kv">
+      <tr><th>Network</th><td>nnU-Net v2.8.1, 3d_fullres, ResEnc-L (6 stages); 128³ patches, batch&nbsp;2</td></tr>
+      <tr><th>Loss</th><td>Cross-entropy + soft Dice, deep supervision; label 2 ignored</td></tr>
+      <tr><th>Schedule</th><td>SGD, poly decay from 0.01, 30-epoch warm-up</td></tr>
+      <tr><th>Speed</th><td>float16 mixed precision (nnU-Net default); torch.compile: 98 s instead of 118 s per epoch on
+        the laptop GPU</td></tr>
+      <tr><th>Compute</th><td>The first 230 epochs on a laptop GPU (RTX 5090 Laptop, 24 GB) under an 1,800-epoch
+        schedule, then an A100 80 GB VM at about 32 s per epoch up to epoch 4,000. Same trainer, plans, split
+        and loss: only the epoch budget (and the loader workers) changed.</td></tr>
+      <tr><th>Weight EMA</th><td>Decay 0.99995 from epoch 530. At epoch 600 the EMA weights scored 0.5660 against
+        0.5246 for the raw weights (4 check volumes)</td></tr>
+    </table>
+    <div>
+      <p class="chart-title">EMA weights on the 22 held-out volumes: v15 with 15 majority passes, raw labels</p>
+      <figure class="chart" data-chart="ema_line"></figure>
+      <p class="note">Flat from epoch 600 to 1,500, higher at 2,800 as the learning rate decays. Epoch 4,000:
+        {{FINAL128_EMA_V15}}. Rule: no mid-run changes to the main run.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Section 3; evaluation logs, 3–4 Dec (EMA checks every 100 epochs; 22-volume scoring).</span><span class="num"></span></div>
+</section>
+
+<!-- 8 ============================================================ fine-tunes -->
+<section class="slide" id="s-finetune">
+  <p class="kicker">Method · fine-tuning</p>
+  <h2>The patch size gave the only large fine-tune gain</h2>
+  <div class="cols" style="grid-template-columns: 600px 1fr;">
+    <div>
+      <p class="chart-title">40-epoch proxies from the same weights (Colab A100): paired mean v15 gain, 22 volumes</p>
+      <figure class="chart" data-chart="proxy_bars"></figure>
+      <p class="note">The black line is the pre-registered bar for one run against one control (2 standard errors of
+        the seed noise).</p>
+    </div>
+    <div>
+      <ul class="small">
+        <li><b>Recipe:</b> final 128³ weights → 192³ patches, batch 2, 250 epochs, LR 0.005, 10-epoch warm-up,
+          EMA 0.9998. All weights load strictly; only the patch grows.</li>
+        <li><b>Why 192³ first:</b> our first memory test gave 20.9 GiB for 256³ tiles, more than a 16 GB T4. That was
+          the first-call peak; the steady state is 8.7 GiB, and a hosted T4 run with 256³ tiles completed (243 s per
+          volume, two models, mirroring).</li>
+        <li><b>256³ was planned too</b>, as in the winning ensemble: the same recipe at 256³, batch 1, from a Colab
+          branch of the main run, with 192³ tiles at inference as the fallback. {{FT256B_STATUS}}</li>
+        <li><b>Full 192³ fine-tune against the final 128³ weights:</b> {{FT192_GAIN}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Sections 3.4 and 3.6; decision log, 3–4 Dec (rules written before the results); tile-memory test on the laptop GPU and hosted Kaggle T4 run, 4 Dec.</span><span class="num"></span></div>
+</section>
+
+<!-- 9 ============================================================ hole-filled labels -->
+<section class="slide" id="s-labels">
+  <p class="kicker">Data · labels</p>
+  <h2>Match the test labels: the hidden-test label holes were filled</h2>
+  <div class="cols">
+    <div>
+      <ul class="small">
+        <li>The hidden-test labels were re-issued with their porous holes filled (Kaggle discussions 671160 and
+          672634). The training labels were not.</li>
+        <li>7 of 12 sampled training labels have such holes (2–55 tunnels each). A fill participants proposed, one
+          3×3×3 binary closing, removes almost all of them and adds 1.34% surface voxels, but it can join touching sheets.</li>
+        <li>Where the hole-free truth has no tunnel, every predicted tunnel costs: p tunnels score
+          0.5 / (p + 0.5), and only p = 0 leaves the term out.</li>
+        <li>The 7th-place team called matching the training labels to the test labels its most effective single
+          step.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>1 · Validation and tuning</h3><p>The validation labels are hole-filled the same way.
+        Post-processing is tuned on them; raw-label scores are reported next to them. On the epoch-2800 weights both
+        label versions chose the same configuration.</p></div>
+      <div class="card"><h3>2 · 192³ fine-tune on hole-filled training labels</h3><p>{{FT192C_RESULT}}. It replaces
+        the raw-label fine-tune only with more than +0.003 on both post-processing settings, at least 13 of 22 volumes
+        better, and at most 0.003 lost on raw labels (pre-registered).</p></div>
+      <div class="callout"><h3>Caveat</h3><p>Closing also bridges touching sheets. On our 22 validation labels it
+        removed tunnels in 7 volumes but added tunnels in 8 and cavities in 2 (572077733: 191 → 6 label tunnels;
+        2813533679: 0 → 18). We report both label versions.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Section 2.2; decision log, 4 Dec 09:00–12:45; label topology: truth counts of the official scorer. 7th-place write-up (Kaggle topic 679251).</span><span class="num"></span></div>
+</section>
+
+<!-- 10 =========================================================== post-processing -->
+<section class="slide" id="s-postproc">
+  <p class="kicker">Method · post-processing</p>
+  <h2>Post-processing chosen by the official metric, one step at a time</h2>
+  <div class="cols" style="grid-template-columns: 590px 1fr;">
+    <div>
+      <p class="chart-title">v15 gain of each step: screening on M7 probabilities, 13 volumes of scroll 53997,
+        0.6448 → 0.6978</p>
+      <figure class="chart" data-chart="pp_steps"></figure>
+      <p class="note">M7 was trained on these volumes, so the absolute values are optimistic; the screen ranks the steps.</p>
+    </div>
+    <div>
+      <ul class="small">
+        <li>A step is kept only if it raises the mean v15; every comparison is paired, volume by volume.</li>
+        <li>Ideas from the competition write-ups, credited: hysteresis (public baseline, 12th place), small-component
+          removal (1st, 9th), majority filter (10th, 13th, 18th), plug table (1st place).</li>
+        <li>Gains are lumpy: the majority filter’s +0.014 falls to +0.005 without its largest single-volume change.</li>
+        <li>For our own model the settings are chosen again on the 22 held-out volumes, by a greedy search with a robust
+          acceptance rule. Shipped: {{FINAL_PP_CONFIG}}.</li>
+        <li>On the epoch-2800 weights the search kept hysteresis 0.5 / 0.3, 9 majority passes, the plug table and
+          2,000-voxel dust removal. A wider search also accepted plane filling (+0.0053), but the whole gain was one
+          volume; on the final probabilities it was rejected.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Section 5; decision log, 4 Dec 11:00 and 15:00. Plug table from the 1st-place public notebook (Apache-2.0): <code>nnunet_comparison/plug_lut.py</code>.</span><span class="num"></span></div>
+</section>
+
+<!-- 11 =========================================================== decision rules and seed noise -->
+<section class="slide" id="s-rules">
+  <p class="kicker">Method · experiments</p>
+  <h2>Rules written before the results, sized by measured seed noise</h2>
+  <div class="tiles">
+    <div class="tile"><div class="v">0.4941 · 0.4900 · 0.4900</div><div class="l">v15 of three runs of one identical
+      recipe (50-epoch anneals from the same weights), 22 validation volumes</div></div>
+    <div class="tile"><div class="v">≈ 0.0045</div><div class="l">standard error of a paired mean difference
+      (per-volume SD 0.018–0.021)</div></div>
+    <div class="tile"><div class="v">+0.0089</div><div class="l">bar for one run against one control
+      (2 standard errors)</div></div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1fr 1.05fr;">
+    <div>
+      <p class="lead">A trainer change ships only if all of these hold:</p>
+      <ul class="small">
+        <li>gain at least the bar on both post-processing settings;</li>
+        <li>at least 14 of 22 volumes better, positive on both scrolls and without the largest single change;</li>
+        <li>the mechanism shows: VOI merge term and tunnels down, Surface Dice down by at most 0.005;</li>
+        <li>it sits behind a switch that is off by default and was smoke-tested.</li>
+      </ul>
+      <p class="note">The paired robust rule (also used by the greedy post-processing search) accepts about 30% of
+        comparisons with no real effect. An ACCEPT alone is therefore not a win: the squeeze arm got one (+0.0017,
+        12 of 22 better) and still failed the bar.</p>
+    </div>
+    <div>
+      <table class="t">
+        <tr><th>Arm (same recipe otherwise)</th><th class="num">Gain</th><th>Verdict</th></tr>
+        <tr><td>Squeeze augmentation, against merges</td><td class="num">+0.0017</td><td>below the bar: dropped</td></tr>
+        <tr><td>Gap-weighted loss, against merges</td><td class="num">–</td><td>stopped at epoch 39 for futility
+          (pseudo-Dice 0.36 vs 0.48)</td></tr>
+        <tr><td>192³ fine-tune proxy</td><td class="num">+0.0127</td><td>above the bar; failed the VOI-merge check on
+          one setting</td></tr>
+        <tr><td>LR 0.002 instead of 0.005 at 192³</td><td class="num">−0.0108</td><td>rejected: LR stays 0.005</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Sections 2.4 and 7; decision log (rules from 3 Dec 16:05; results appended with timestamps); arm logs on Colab and the laptop, 3 Dec.</span><span class="num"></span></div>
+</section>
+
+<!-- 12 =========================================================== what did not work -->
+<section class="slide" id="s-negative">
+  <p class="kicker">Experiments</p>
+  <h2>What did not work, and what each failure taught us</h2>
+  <table class="t">
+    <tr><th style="width: 33%">Idea</th><th style="width: 36%">Measured</th><th>Lesson</th></tr>
+    <tr><td>Skeleton-Recall loss; distance and normal auxiliary heads</td><td>5–19-epoch pilots: heads trailed
+      cross-entropy + Dice (pseudo-Dice 0.013 and 0.020 vs 0.036); Skeleton Recall stayed at the all-foreground value;
+      CPU targets slowed an epoch from 115 s to 190 s</td><td>Short pilots only, so no general claim; dropped for the time
+      budget</td></tr>
+    <tr><td>Gap-weighted loss against merged sheets</td><td>Stopped at epoch 39: pseudo-Dice 0.36 vs 0.48</td><td>A
+      futility rule saves GPU days</td></tr>
+    <tr><td>Squeeze augmentation (sheets pushed closer)</td><td>+0.0017 against a +0.0089 bar</td><td>Smaller than the
+      seed noise</td></tr>
+    <tr><td>Mirrored 32-voxel padding at inference</td><td>−0.113, all 13 volumes worse (M7)</td><td>Extra border context
+      changes the whole output</td></tr>
+    <tr><td>One-voxel thickening; ridge thinning</td><td>−0.002 to −0.008 (M7); −0.0009 and −0.0018 (hole-filled labels)</td><td>Thickness
+      is a label convention, not a threshold</td></tr>
+    <tr><td>Per-sheet closing; PCA hole fill; cavity fill</td><td>−0.0035; −0.0004; −0.0001 (M7)</td><td>Closing bridges
+      folds of merged sheets</td></tr>
+    <tr><td>Topology-guided smoothing per octant; watershed bridge cut</td><td>Better on only 3 of 13 volumes (M7);
+      −0.0031, 6 of 22 better</td><td>A label-free selector sees mostly unscored structure; the cut traded merges
+      for splits</td></tr>
+    <tr><td>Stricter thresholds, 0.7 / 0.7</td><td>−0.0227: TopoScore up, Surface Dice down</td><td>Post-processing is
+      saturated; the model is the lever</td></tr>
+  </table>
+  <div class="foot"><span class="src">White paper, Sections 5 and 7; thresholds and bridge cut: EMA weights, epochs 1,200 and 600; ridge thinning: package 2; all on 22 volumes; M7 rows: 13 volumes of scroll 53997.</span><span class="num"></span></div>
+</section>
+
+<!-- 12b ========================================================= package-2 candidates -->
+<section class="slide" id="s-lastday">
+  <p class="kicker">Experiments · 5 December</p>
+  <h2>The last day: label-free ideas against a bar fixed in advance</h2>
+  <div class="cols">
+    <div>
+      <table class="t">
+        <tr><th style="width: 52%">Candidate (source)</th><th>Paired change, sheet-wise labels</th></tr>
+        <tr><td>Runner-up sheet fitting, global and local, add-only, gated (2nd place)</td><td>−0.0043 to +0.0068;
+          at most 11 of 22 better</td></tr>
+        <tr><td>Shell blanking, octant clean-up, Gaussian re-threshold, log-odds fusion (1st, 2nd, 9th)</td><td>−0.0003
+          to +0.0002</td></tr>
+        <tr><td>Ridge thinning; bridge cut (ours)</td><td>−0.0028 to −0.0002; at most 10 of 22 better</td></tr>
+        <tr><td>Homotopic peel: thin only where topology cannot change (ours)</td><td>−0.0008 (best of 4)</td></tr>
+        <tr><td>Larger inference tiles, frozen weights (3rd, 5th)</td><td>−0.0091, −0.0016, +0.0059; best arm 13 of 22 better, scroll 44430 −0.0022</td></tr>
+      </table>
+      <p class="small">Bar: +0.005 paired, at least 14 of 22 volumes better, both scrolls positive, no volume worse than
+        −0.03, Kaggle time. None passed, so package 2 was submitted unchanged.</p>
+    </div>
+    <div>
+      <ul class="small">
+        <li>Most scored topology is made by the scorer's blanking: median 14 tunnels per volume in our masks, 115
+          after unlabelled voxels are set to background.</li>
+        <li>Our sheets are thicker than labelled: 2.90 against 1.85 voxels (median, 22 of 22 volumes).</li>
+        <li>The peel thins them with a topology guarantee and still loses: thinner sheets fragment where the
+          unlabelled band is blanked.</li>
+        <li>The labels had to be fixed first: one global closing joins sheets in 18 of 22 labels; closing each sheet on
+          its own does not.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Sections 2.2 and 5.6; decision log, 5 December 11:26 onwards; package 2's validation probabilities, 22 volumes, official v15 scorer.</span><span class="num"></span></div>
+</section>
+
+<!-- 13 =========================================================== deployment -->
+<section class="slide" id="s-deploy">
+  <p class="kicker">Deployment</p>
+  <h2>An offline Kaggle notebook that reproduces the validated masks</h2>
+  <div class="cols" style="grid-template-columns: 1fr 520px;">
+    <div>
+      <ul class="small">
+        <li><b>Constraints:</b> internet off; about 120 hidden volumes; at most 9 h on two T4 GPUs (16 GB each).</li>
+        <li><b>One private input</b> with weights, code and Linux wheels, checked by <span style="white-space: nowrap">SHA-256</span>.</li>
+        <li><b>Pinned wheels</b> in a virtual environment created without pip: the image lacks ensurepip, which broke
+          our first hosted run.</li>
+        <li><b>One inference shard per GPU.</b> A runtime guard turns mirroring off if the remaining volumes would not
+          fit; empty masks as the last fallback.</li>
+        <li><b>Replay check:</b> the frozen package 1, run through the notebook's inference on the VM GPU, reproduces
+          the cached validation scores of two unseen volumes (0.442877 vs 0.443050; 0.491460 vs 0.491456).</li>
+      </ul>
+    </div>
+    <div>
+      <p class="chart-title">Hosted T4, one 320³ volume, mirroring on</p>
+      <table class="t">
+        <tr><th>Model</th><th>Tiles</th><th class="num">s / volume</th></tr>
+        <tr><td>Interim own model</td><td>128³</td><td class="num">95</td></tr>
+        <tr><td>Interim own model</td><td>192³</td><td class="num">158</td></tr>
+        <tr><td>Own (256³ tiles) + M7 (192³), fused</td><td>both</td><td class="num">243</td></tr>
+      </table>
+      <p class="note">243 s per volume is about 4 h for 120 volumes on two T4s.</p>
+      <p class="small" style="margin-top: 14px;"><b>Package 1</b> (own model): {{P1_DESC}}; hosted run {{P1_RUNTIME}}.<br>
+        <b>Package 2:</b> {{P2_DESC}}; hosted run {{P2_RUNTIME}}.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Hosted Kaggle runs, 2–5 Dec; replay of the frozen package 1 on the VM GPU, 5 Dec (decision log, 09:18). White paper, Section 6. M7 checkpoint: 1st-place team, Apache-2.0.</span><span class="num"></span></div>
+</section>
+
+<!-- 14 =========================================================== visual check method -->
+<section class="slide" id="s-visual">
+  <p class="kicker">Verification</p>
+  <h2>Visual check: see each failure type, then size it with exact counts</h2>
+  <div class="cols" style="grid-template-columns: 560px 1fr;">
+    <div>
+      <div class="panel-head"><span>label</span><span>prediction</span><span>error map</span><span>sheets</span></div>
+      <img class="panel" src="img/review_panel.jpg" alt="Review panel: label, prediction, error map and predicted sheets in three slices">
+      <p class="note">Validation volume 3978531923 (scroll 53997), EMA weights at epoch 2800, drawn during training.
+        Rows: the axial, coronal and sagittal slice with the most scored errors. Green label, blue unlabelled, magenta
+        prediction. Error map: true positive yellow, false positive red, false negative cyan. Sheets: one colour each.</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Protocol</h3>
+        <ul>
+          <li>List the failure types seen in each panel.</li>
+          <li>A separate pass tries to refute each one: 91 kept, 3 rejected on M7.</li>
+          <li>Size each type with the scorer’s exact counts: 2-D slices under-show 3-D topology, and most fragments
+            have at most 27 voxels.</li>
+        </ul></div>
+      <div class="card"><h3>What the panels showed, and what it changed</h3>
+        <ul>
+          <li>Our model: extra layers between labelled sheets (red bands), merged sheets (one colour across several),
+            fragments. The lever is the model, not post-processing.</li>
+          <li>VOI loss is sheet-edge thickness: no threshold or thickness tuning.</li>
+          <li>Border errors dominate the pictures, not the score (restoring every missed voxel near the faces: about
+            +0.005): no border fix.</li>
+        </ul></div>
+      <p class="note">Panels are drawn after every evaluation during the main run (every 100 epochs, 4 fixed
+        volumes); the final panels for all 22 volumes come from the deployed masks.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Panel renderer <code>tools/render_review.py</code> (cut with <code>make_panel_figure.py</code>); white paper, Section 4. Data: Vesuvius Challenge – Surface Detection.</span><span class="num"></span></div>
+</section>
+
+<!-- 15 =========================================================== results: validation (placeholder) -->
+<section class="slide" id="s-results-val">
+  <p class="kicker">Results</p>
+  <h2>Results on the 22 held-out volumes</h2>
+  <p class="ph-banner ph-only">Placeholder slide: numbers are filled in from the frozen runs (model freeze 5 Dec).</p>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr;">
+    <div>
+      <p class="chart-title">From single models to the packages (shipped post-processing)</p>
+      <table class="t fixed">
+        <colgroup><col style="width: 46%"><col style="width: 19%"><col style="width: 17%"><col style="width: 18%"></colgroup>
+        <tr><th>Model</th><th class="num">v15, hole-filled</th><th class="num">v15, raw</th><th class="num">Better</th></tr>
+        <tr><td>128³: snapshot average, mirrored</td><td class="num">{{V15_128_CLOSED}}</td><td class="num">{{V15_128_RAW}}</td><td class="num">–</td></tr>
+        <tr><td>192³: weight interpolation, mirrored</td><td class="num">{{V15_192_CLOSED}}</td><td class="num">{{V15_192_RAW}}</td><td class="num">{{BETTER_192}}</td></tr>
+        <tr><td>Ensemble of both = package 2</td><td class="num">{{V15_ENS_CLOSED}}</td><td class="num">{{V15_ENS_RAW}}</td><td class="num">{{BETTER_ENS}}</td></tr>
+        <tr><td>Package 1: 192³ member retrained on 770 volumes (adds scroll 53997)</td><td class="num">{{V15_P1_CLOSED}}</td><td class="num">{{V15_P1_RAW}}</td><td class="num">{{BETTER_P1}}</td></tr>
+        <tr><td>Package 4: 256³ member (ft256) in place of the 192³ member</td><td class="num">{{V15_P4_CLOSED}}</td><td class="num">{{V15_P4_RAW}}</td><td class="num">{{BETTER_P4}}</td></tr>
+      </table>
+      <p class="note">{{STAGE_NOTE}}</p>
+    </div>
+    <div>
+      <p class="chart-title">Package 2 by term (hole-filled labels)</p>
+      <table class="t fixed">
+        <colgroup><col style="width: 28%"><col style="width: 18%"><col style="width: 18%"><col style="width: 18%"><col style="width: 18%"></colgroup>
+        <tr><th>Volumes</th><th class="num">v15</th><th class="num">Topo</th><th class="num">SDice</th><th class="num">VOI</th></tr>
+        <tr><td>All 22</td><td class="num">{{FINAL_V15_CLOSED}}</td><td class="num">{{FINAL_TOPO}}</td><td class="num">{{FINAL_SDICE}}</td><td class="num">{{FINAL_VOI}}</td></tr>
+        <tr><td>Scroll 53997 (13)</td><td class="num">{{FINAL_V15_53997}}</td><td class="num">{{FINAL_TOPO_53997}}</td><td class="num">{{FINAL_SDICE_53997}}</td><td class="num">{{FINAL_VOI_53997}}</td></tr>
+        <tr><td>Scroll 44430 (9)</td><td class="num">{{FINAL_V15_44430}}</td><td class="num">{{FINAL_TOPO_44430}}</td><td class="num">{{FINAL_SDICE_44430}}</td><td class="num">{{FINAL_VOI_44430}}</td></tr>
+        <tr class="ref"><td>M7, in-sample</td><td class="num">{{M7_V15_CLOSED}}</td><td class="num">{{M7_TOPO}}</td><td class="num">{{M7_SDICE}}</td><td class="num">{{M7_VOI}}</td></tr>
+      </table>
+      <p class="note">By the rule fixed before the retraining, package 1's validation figures are package 2's. Sealed reserve (7 volumes): {{RESERVE_AUDIT}}. M7 was trained on all 22 volumes.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Official v15 scorer; {{RESULTS_SOURCE}}.</span><span class="num"></span></div>
+</section>
+
+<!-- 16 =========================================================== results: panels (placeholder) -->
+<section class="slide" id="s-results-panels">
+  <p class="kicker">Results</p>
+  <h2>What the shipped masks look like</h2>
+  <div class="cols" style="grid-template-columns: 820px 1fr;">
+    <div class="figbox" style="height: 520px;">{{FIG_PANELS_FINAL}}<span class="ph-only"><br><br>Review panels from
+      the deployed masks.</span></div>
+    <div>
+      <ul class="small">
+        <li>Package 1's deployed mask on volume 2770853879, the median of scroll 44430, which neither package 1 nor package 2 saw
+          (hole-filled labels). Columns: label, package 1's errors, M7's errors (in-sample). Rows: axial and coronal
+          centre slices. Teal correct, orange extra, yellow missed, purple not scored.</li>
+        <li>{{PANEL_SCORES}}</li>
+        <li>Failure types to point at: sheets thicker than labelled and one voxel off (orange beside yellow), extra
+          layers, merges, fragments.</li>
+        <li>2-D panels show where errors are; the counts on the earlier slides show what they cost.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Panel renderer <code>tools/render_review.py</code>; {{PANELS_SOURCE}}.</span><span class="num"></span></div>
+</section>
+
+<!-- 17 =========================================================== results: Kaggle (placeholder) -->
+<section class="slide" id="s-results-kaggle">
+  <p class="kicker">Results</p>
+  <h2>Kaggle late submissions: {{KAGGLE_HEADLINE}}</h2>
+  <p class="ph-banner ph-only">Placeholder slide: scores arrive after the hosted runs (5–6 Dec).</p>
+  <table class="t">
+    <tr><th style="width: 23%">Package</th><th>Contents</th><th class="num">Public</th><th class="num">Private</th><th class="num">Hosted run</th></tr>
+    <tr><td><b>1 · our model</b></td><td>{{P1_DESC}}</td><td class="num">{{P1_PUBLIC}}</td><td class="num">{{P1_PRIVATE}}</td><td class="num">{{P1_RUNTIME}}</td></tr>
+    <tr><td><b>2 · second submission</b></td><td>{{P2_DESC}}</td><td class="num">{{P2_PUBLIC}}</td><td class="num">{{P2_PRIVATE}}</td><td class="num">{{P2_RUNTIME}}</td></tr>
+    <tr><td><b>4 · 256³ member</b></td><td>{{P4_DESC}}</td><td class="num">{{P4_PUBLIC}}</td><td class="num">{{P4_PRIVATE}}</td><td class="num">{{P4_RUNTIME}}</td></tr>
+    <tr class="ref"><td>Reference: 1st place</td><td>Four nnU-Nets, up to 4,000 epochs (final standings, February 2026)</td><td class="num">–</td><td class="num">0.62702</td><td class="num">–</td></tr>
+  </table>
+  <ul class="small" style="margin-top: 18px;">
+    <li>{{CLAIM_SLIDE}}</li>
+    <li>Late submissions from the Kaggle account {{KAGGLE_TEAM}}, made after the competition closed; not ranked. The
+      post-processing contains the 1st-place team’s 2×2×2 plug lookup table (Apache-2.0), credited. The encoder was
+      initialised from the OpenMind MAE checkpoint (CC-BY-4.0).</li>
+    <li>Package 1 is the result we claim. {{P2_NOTE}}</li>
+    <li>{{P4_NOTE}}</li>
+  </ul>
+  <div class="foot"><span class="src">Kaggle submissions {{KAGGLE_SUBMISSIONS}}; 1st-place private score from the competition leaderboard.</span><span class="num"></span></div>
+</section>
+
+<!-- 18 =========================================================== limitations and the alignment finding -->
+<section class="slide" id="s-limits">
+  <p class="kicker">Limitations</p>
+  <h2>Limitations, and an alignment finding on unseen scrolls</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr;">
+    <div class="callout">
+      <h3>Alignment finding (EMA weights at epoch 2800; voxel Dice at p&nbsp;≥&nbsp;0.5, interior only)</h3>
+      <ul class="small" style="margin-top: 6px;">
+        <li>On all 9 volumes of held-out scroll 44430, our mask fits the label best after a one-voxel shift along every
+          axis (best of 9 tested shifts). M7, trained on these volumes, fits best unshifted on all 22.</li>
+        <li>On 4 training-scroll volumes (39 shifts) our model is close to aligned: best shift at most 2 voxels along
+          one axis, gain at most 0.03 Dice. M7 is aligned.</li>
+        <li>So it is no offset in the inference code, but a generalisation or label-convention difference on unseen
+          scrolls. The frozen packages keep it: {{ALIGNMENT_FINAL}}</li>
+        <li>In-sample, our voxel Dice is 0.50–0.85 with package 1 (0.38–0.79 at epoch 2800) against 0.70–0.91 for M7: the fit itself still trails the winners’.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="small">
+        <li>One fold and one seed per arm; the seed noise (SE ≈ 0.0045) is as large as many effects.</li>
+        <li>22 validation volumes from the two smallest scrolls, with many choices made on them, so the final local
+          number is optimistic.</li>
+        <li>M7 is in-sample on all our validation volumes, and so is any fusion with it. {{FT192ALL_NOTE}}</li>
+        <li>Label thickness varies between volumes; topology made by the ignore mask cannot be targeted at test time.</li>
+        <li>The encoder’s benefit is not measured (no random-initialisation control). GPU inference is not
+          bit-reproducible.</li>
+        <li>The hole-filled validation labels are our reconstruction of the organisers’ fill; how closely they match
+          the hidden test labels is unknown.</li>
+        <li>Late submissions use knowledge the competitors did not have (write-ups, M7, the plug table); they are not
+          ranked. The notebook may drop mirroring under time pressure.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Shift tests, 4 Dec (decision log, 13:16) and 5 Dec (as_run/audit/shift_final_out.txt, insample_final); white paper, Sections 4.3 and 10.</span><span class="num"></span></div>
+</section>
+
+<!-- 19 =========================================================== next steps -->
+<section class="slide" id="s-next">
+  <p class="kicker">Outlook</p>
+  <h2>With more time and compute</h2>
+  <div class="cols">
+    <div class="stack">
+      <h3 style="font-size: 18px;">More compute</h3>
+      <div class="card"><p><b>All 786 volumes with k-fold cross-validation</b>, and an ensemble of several seeds and patch
+        sizes (the winners combined four models).</p></div>
+      <div class="card"><p><b>Measure the encoder start:</b> a random-initialisation control, and self-supervised
+        pretraining on unlabelled scroll CT.</p></div>
+      <div class="card"><p><b>256³ fine-tunes at scale</b>, then distil the ensemble into one network to stay inside the
+        9-hour T4 budget.</p></div>
+      <div class="card"><p><b>Close the in-sample gap to M7</b> (voxel Dice on 4 training volumes: 0.50–0.85 for
+        package 1, mirrored, against 0.70–0.91 for M7, not mirrored): longer training at 192³, with in-sample Dice tracked next to the
+        validation score.</p></div>
+    </div>
+    <div class="stack">
+      <h3 style="font-size: 18px;">More time for the method</h3>
+      <div class="card"><p><b>Resolve the held-out offset:</b> compare label conventions across scrolls; expert
+        relabelling only where model and labels disagree most; shift-tolerant targets.</p></div>
+      <div class="card"><p><b>Topology-aware training with proper controls:</b> Betti-matching or skeleton losses run
+        long, not in 5–19-epoch pilots.</p></div>
+      <div class="card"><p><b>Learn sheet thickness</b> with a distance head trained at scale instead of thresholding it,
+        to recover VOI.</p></div>
+      <div class="card"><p><b>Choose the smoothing level per volume</b> with a learned selector: the per-volume oracle on
+        M7 gives 0.7102 against 0.6981 for the best single level.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">White paper, Section 8. Oracle figure: Section 4.2 (M7, 13 volumes of scroll 53997). In-sample Dice: shift test, 4 Dec (decision log, 13:16) and 5 Dec (as_run/audit/insample_final).</span><span class="num"></span></div>
+</section>
+
+<!-- 20 =========================================================== credits -->
+<section class="slide" id="s-credits">
+  <p class="kicker">Credits</p>
+  <h2>Credits: data, code and ideas from others</h2>
+  <div class="credits">
+    <div><b>Data</b>Vesuvius Challenge – Surface Detection (Kaggle competition data); scroll CT from the Vesuvius
+      Challenge and EduceLab-Scrolls.</div>
+    <div><b>nnU-Net v2 and the ResEnc presets</b>Isensee et al., DKFZ. Apache-2.0.</div>
+    <div><b>OpenMind / SSL3D MAE encoder</b>ResEnc-L checkpoint, Wald et al., CVPR 2025 (MIC-DKFZ/SSL3D-checkpoints).
+      <span style="white-space: nowrap">CC-BY-4.0</span>.</div>
+    <div><b>Official metric code</b>topological-metrics-kaggle (G. Angelotti) with Betti-Matching-3D (N. Stucki et al.).
+      MIT.</div>
+    <div><b>1st-place team (Vesuvius Team)</b>2×2×2 plug lookup table, <code>nnunet_comparison/plug_lut.py</code>, from
+      their public notebook (by tonylica, Apache-2.0). M7 checkpoint, scrollprize/surface_m7_nnunet (Apache-2.0): reference model,
+      screening probabilities and a credited fused package that was prepared but not submitted; never part of any
+      submitted package. Per-sheet closing idea (tested, not used).</div>
+    <div><b>Other competition write-ups</b>Hysteresis (public baseline, 12th place); majority filter (10th, 13th, 18th);
+      small-component removal (1st, 9th); matching training labels to the hole-filled test labels (7th; organiser
+      discussions 671160, 672634).</div>
+    <div><b>Runner-up’s global and local interpolation</b>Notebooks by M. Heuser (2nd place, with D. Nguyen; Apache-2.0): tested, not used.</div>
+    <div><b>Compute</b>A100 80 GB cloud VM; Colab A100 for side experiments; Kaggle T4 notebooks for the
+      hidden-test runs.</div>
+  </div>
+  <div class="foot"><span class="src">Licences as stated by each source. Details and citations: the repository’s NOTICE file and the white paper’s references.</span><span class="num"></span></div>
+</section>
+
+<!-- B1 =========================================================== backup: decisions and alternatives -->
+<section class="slide backup" id="s-backup-decisions">
+  <p class="kicker">Backup · questions</p>
+  <h2>Decisions, the other options, and the evidence</h2>
+  <table class="t" style="font-size: 14.5px;">
+    <tr><th style="width: 19%">Decision</th><th style="width: 30%">Other options</th><th>Why this one</th></tr>
+    <tr><td>nnU-Net ResEnc-L</td><td>Another 3-D architecture, e.g. a transformer U-Net</td><td>The winning team’s backbone
+      (four nnU-Nets); one main run fitted the budget, so no architecture search</td></tr>
+    <tr><td>Self-supervised encoder</td><td>Random initialisation; own pretraining on scroll CT</td><td>Sample efficiency
+      on a laptop GPU; published 150 vs 1,000 epochs; not measured here</td></tr>
+    <tr><td>Cross-entropy + Dice</td><td>Skeleton-Recall, distance and normal heads, gap-weighted loss</td><td>All
+      trailed or stopped for futility (slide 12)</td></tr>
+    <tr><td>4,000 epochs with weight EMA</td><td>Several shorter runs as an ensemble; a larger network</td><td>The
+      winners’ budget; EMA +0.041 at epoch 600; a seed ensemble of three short runs added about +0.005</td></tr>
+    <tr><td>192³ fine-tune</td><td>256³ directly; no fine-tune</td><td>Proxy +0.0127 for 192³ against +0.0032 for a
+      second cycle at 128³; T4 memory as first measured</td></tr>
+    <tr><td>Selection on 22 held-out volumes</td><td>Random split; training on all data</td><td>An honest estimate for
+      unseen scrolls. {{FT192ALL_NOTE}}</td></tr>
+    <tr><td>Hysteresis, majority filter, plug table</td><td>One threshold; closing; PCA fill; topology-guided
+      smoothing</td><td>Measured gain per step; the rejected steps are on slide 12</td></tr>
+    <tr><td>Hole-filled validation labels</td><td>Raw labels only</td><td>The test labels were re-issued hole-free; both
+      versions are reported</td></tr>
+    <tr><td>Second submission</td><td>Credited fusion with M7 (0.7 M7 + 0.3 own); a second own-model variant</td><td>Copying
+      top entries would not be our own work; package 1 is always our own model. {{P2_WHY}}</td></tr>
+  </table>
+  <div class="foot"><span class="src">Decision log, 3–5 Dec; white paper, Sections 3–6. Seed ensemble: probability mean of the three controls, 0.4969 against their mean 0.4914 (15 majority passes).</span><span class="num"></span></div>
+</section>
+
+<!-- B2 =========================================================== backup: classical robust-estimation ideas -->
+<section class="slide backup" id="s-backup-classical">
+  <p class="kicker">Backup · questions</p>
+  <h2>Classical robust-estimation ideas, checked against the metric</h2>
+  <table class="t">
+    <tr><th style="width: 24%">Idea</th><th style="width: 18%">Status</th><th>Why</th></tr>
+    <tr><td>Unsupervised pretraining</td><td><span class="tag used">used</span></td><td>The MAE encoder (slide 6); its
+      gain is not measured on this task</td></tr>
+    <tr><td>Outlier removal, DBSCAN</td><td><span class="tag used">used</span> as components</td><td>On a voxel grid,
+      DBSCAN with a one-voxel radius is connected-component labelling with a size cut: 2,000 voxels beat 20,000;
+      6- and 26-connectivity scored the same</td></tr>
+    <tr><td>Robust local filter (median)</td><td><span class="tag used">used</span></td><td>The 3×3×3 majority filter:
+      the largest single post-processing gain on the reference probabilities</td></tr>
+    <tr><td>PCA and RANSAC surface fits</td><td><span class="tag no">rejected</span></td><td>Sheets bend and touch, so a
+      global fit fails where the errors cluster; tile-wise PCA hole fill −0.0004</td></tr>
+    <tr><td>k-means</td><td><span class="tag no">not suitable</span></td><td>The number of sheets is unknown and varies;
+      thin, curved, parallel sheets are separated by connectivity, not by centroids</td></tr>
+    <tr><td>Reinforcement learning (e.g. PPO) over post-processing</td><td><span class="tag no">not used</span></td>
+      <td>The reward takes minutes per volume, the action space is combinatorial, and 22 volumes would be overfitted at
+      once; a greedy search scored by the official metric is transparent</td></tr>
+  </table>
+  <div class="foot"><span class="src">White paper, Section 5.</span><span class="num"></span></div>
+</section>
+
+<!-- B3 =========================================================== backup: deployed outputs -->
+<section class="slide backup" id="s-backup-outputs">
+  <p class="kicker">Backup · outputs</p>
+  <h2>Packages 1, 2 and 4 on identical slices</h2>
+  <div class="cols" style="grid-template-columns: 500px 1fr;">
+    <div class="figbox" style="height: 500px;">{{FIG_PACKAGES_COMPARE}}</div>
+    <div>
+      <ul class="small">
+        <li>Deployed masks from the VM test kit (the notebook's inference module), hole-filled labels. Teal correct,
+          orange extra, yellow missed, purple not scored.</li>
+        <li>2770853879, the median volume of scroll 44430: out of sample for all three packages (v15 0.4476, 0.4448 and
+          0.4505 for packages 1, 2 and 4). The one-voxel offset shows as orange beside yellow in every package.</li>
+        <li>1642047701, scroll 53997: package 4's largest gain over package 2 (0.8530 against 0.7551, +0.098); package 1
+          is in-sample here (0.8621).</li>
+        <li>Every package on every validation volume: white paper, Appendix A; full panels, masks and scores in the
+          delivery folder.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">tools/package_compare_figure.py on the test-kit masks of 5 and 6 Dec; scores: official v15 scorer.</span><span class="num"></span></div>
+</section>
+
+
+</body>
+</html>

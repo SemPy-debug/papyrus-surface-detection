@@ -1,0 +1,26 @@
+# Local settings and credentials never enter git.
+.env
+kaggle.json
+
+# Large, generated or licensed-elsewhere files: weights, data, run outputs, caches, offline wheels.
+weights/*
+!weights/SHA256SUMS.template
+!weights/SHA256SUMS
+data/
+out/
+!as_run/**/out/
+work/
+runs/
+artifacts/
+.cache/
+*.pth
+*.npy
+*.npz
+*.b2nd
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# docs/*.pdf (the white paper) is tracked on purpose: no rule above matches it.

@@ -1,0 +1,15 @@
+ext106 real run 'p4-1206' (attempt 1): 2026-12-07T10:09:32Z -> 2026-12-07T13:10:44Z
+package: stage /root/vesuvius-work/kaggle-test/stage-p4-1206 archive sha256 1177d828a1a71284dbbe62eb290082a85242f82882b7edaa60f3b93aaf080a09
+notebook: # Papyrus sheet surface detection (self-trained nnU-Net ResEnc-L)
+recipe: {"label": "p4-1206", "mirror": true, "step": 0.5, "fusion": "prob", "credit": null, "models": [{"trained_with": "nnUNetTrainerSheetSSL", "configuration": "3d_fullres", "epoch": 4000, "weight": 0.5, "source_sha256": "e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727"}, {"trained_with": "nnUNetTrainerSheetSSL", "configuration": "3d_fullres_256b1", "epoch": 250, "weight": 0.5, "source_sha256": "8efc556377b622ef81b8839118101b85933f1404bb92130ec489e1be98575c7e"}], "postprocess_sha1_16": "ab17d425f00dbf8c"}
+data: {"folder": "/root/vesuvius-work/data/organizer106_reportonly", "volumes": 106, "sha256sums_txt_sha256": "8e25400e8d4e030813da1556df0d2437ada780c4ef67f51a91b5b2ef91d4215f", "readme_txt_sha256": "e7c3d79299d7b1fec091f3df4652e33041ca62a14f516ec6bc87f568ebc8535d", "verified_against_sha256sums": true, "first": "sample_00807", "last": "sample_00916", "image_bytes": 3520466057}
+inference: {"cases": 106, "mirror_cases": 106, "empty_fallbacks": 0, "seconds": 6729.1}; GPU: {"samples": 3236, "peak_replay_mib": 14834, "peak_gpu_total_mib": 21325, "gpu_used_at_start_mib": 0}
+replay: the notebook process network-denied (audit hook of stage_private_sheet.py replay; its launch_sheet.py and inference subprocesses are not covered by the hook), no wheel install
+scorers: {"raw": 4, "closed": 4}
+timing (s): {"setup": 0, "package": 4, "data": 6, "preflight": 79, "inputs": 0, "replay": 6777, "masks": 0, "closed-labels": 119, "score-raw": 1931, "score-closed": 1956}
+MEAN raw    labels over 106 volumes: v15 0.605214  topo 0.358520  sdice 0.863194  voi 0.558687
+MEAN closed labels over 106 volumes: v15 0.607277  topo 0.360223  sdice 0.862696  voi 0.563619
+warnings: none
+label value 2 = ignore: the scorer sets those voxels to background in BOTH prediction and label before topology, surface Dice and VOI (topometrics.leaderboard, ignore_label=2)
+checksums: cd <this folder> && sha256sum -c RESULTS.sha256 (every pulled file except STATUS and run.log); RESULTS_vm_only.sha256 lists the masks and label TIFFs kept on the VM
+status: this summary is written before the seal; the run is complete only if STATUS says complete (written after the checksum lists verify)

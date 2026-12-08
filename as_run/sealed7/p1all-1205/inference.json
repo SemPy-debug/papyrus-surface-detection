@@ -1,0 +1,85 @@
+{
+ "cases": 7,
+ "mirror_cases": 7,
+ "empty_fallbacks": 0,
+ "seconds": 533.4,
+ "volumes": [
+  {
+   "id": "535029841",
+   "shape": [
+    320,
+    320,
+    320
+   ],
+   "seconds": 106.8,
+   "mirror": true,
+   "empty_fallback": false
+  },
+  {
+   "id": "2517705156",
+   "shape": [
+    256,
+    256,
+    256
+   ],
+   "seconds": 26.3,
+   "mirror": true,
+   "empty_fallback": false
+  },
+  {
+   "id": "2669341205",
+   "shape": [
+    320,
+    320,
+    320
+   ],
+   "seconds": 95.9,
+   "mirror": true,
+   "empty_fallback": false
+  },
+  {
+   "id": "3049591468",
+   "shape": [
+    256,
+    256,
+    256
+   ],
+   "seconds": 38.7,
+   "mirror": true,
+   "empty_fallback": false
+  },
+  {
+   "id": "3060150865",
+   "shape": [
+    320,
+    320,
+    320
+   ],
+   "seconds": 103.0,
+   "mirror": true,
+   "empty_fallback": false
+  },
+  {
+   "id": "3866421231",
+   "shape": [
+    384,
+    384,
+    384
+   ],
+   "seconds": 64.1,
+   "mirror": true,
+   "empty_fallback": false
+  },
+  {
+   "id": "4107199299",
+   "shape": [
+    320,
+    320,
+    320
+   ],
+   "seconds": 98.6,
+   "mirror": true,
+   "empty_fallback": false
+  }
+ ]
+}

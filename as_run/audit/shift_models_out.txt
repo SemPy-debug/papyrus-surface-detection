@@ -1,0 +1,98 @@
+# shift_models.py, run on 4 Dec 2026 at about 17:00 CET (inputs: prob folders named below, 22 validation CTs, raw labels)
+850790699 53997 p22_ep500 D0 0.509 best(0, 0, 0) 0.509
+850790699 53997 p22_vm_ema_ep600 D0 0.475 best(1, 1, 1) 0.535
+850790699 53997 p22_vm_ema_ep2800 D0 0.465 best(1, 1, 1) 0.535
+850790699 53997 p22_colab_branchema D0 0.422 best(1, 1, 1) 0.540
+1108059824 53997 p22_ep500 D0 0.554 best(-1, -1, -1) 0.589
+1108059824 53997 p22_vm_ema_ep600 D0 0.638 best(0, 0, -1) 0.652
+1108059824 53997 p22_vm_ema_ep2800 D0 0.635 best(-1, -1, 0) 0.661
+1108059824 53997 p22_colab_branchema D0 0.620 best(-1, -1, 0) 0.645
+1176487902 53997 p22_ep500 D0 0.301 best(0, -1, -1) 0.305
+1176487902 53997 p22_vm_ema_ep600 D0 0.440 best(0, 0, 0) 0.440
+1176487902 53997 p22_vm_ema_ep2800 D0 0.498 best(0, 0, 0) 0.498
+1176487902 53997 p22_colab_branchema D0 0.464 best(0, 0, 0) 0.464
+1240194203 53997 p22_ep500 D0 0.556 best(-1, -1, 0) 0.586
+1240194203 53997 p22_vm_ema_ep600 D0 0.630 best(0, 0, 0) 0.630
+1240194203 53997 p22_vm_ema_ep2800 D0 0.647 best(0, 0, 0) 0.647
+1240194203 53997 p22_colab_branchema D0 0.635 best(0, 0, 0) 0.635
+1341999317 53997 p22_ep500 D0 0.436 best(1, 1, 1) 0.460
+1341999317 53997 p22_vm_ema_ep600 D0 0.485 best(1, 1, 1) 0.527
+1341999317 53997 p22_vm_ema_ep2800 D0 0.479 best(1, 1, 1) 0.535
+1341999317 53997 p22_colab_branchema D0 0.447 best(1, 1, 1) 0.523
+1642047701 53997 p22_ep500 D0 0.616 best(-1, -1, -1) 0.658
+1642047701 53997 p22_vm_ema_ep600 D0 0.693 best(-1, -1, -1) 0.701
+1642047701 53997 p22_vm_ema_ep2800 D0 0.688 best(-1, -1, 0) 0.734
+1642047701 53997 p22_colab_branchema D0 0.674 best(-1, -1, 0) 0.716
+2808420551 53997 p22_ep500 D0 0.386 best(0, 0, 0) 0.386
+2808420551 53997 p22_vm_ema_ep600 D0 0.435 best(0, 0, 0) 0.435
+2808420551 53997 p22_vm_ema_ep2800 D0 0.455 best(1, 1, 1) 0.471
+2808420551 53997 p22_colab_branchema D0 0.433 best(1, 1, 1) 0.472
+2813533679 53997 p22_ep500 D0 0.553 best(0, -1, 0) 0.611
+2813533679 53997 p22_vm_ema_ep600 D0 0.608 best(0, -1, 0) 0.629
+2813533679 53997 p22_vm_ema_ep2800 D0 0.630 best(-1, 0, 0) 0.649
+2813533679 53997 p22_colab_branchema D0 0.635 best(-1, 0, 0) 0.661
+3090197578 53997 p22_ep500 D0 0.562 best(0, 0, -1) 0.583
+3090197578 53997 p22_vm_ema_ep600 D0 0.631 best(-1, 0, 0) 0.643
+3090197578 53997 p22_vm_ema_ep2800 D0 0.633 best(0, 0, -1) 0.693
+3090197578 53997 p22_colab_branchema D0 0.589 best(-1, -1, 0) 0.703
+3237609845 53997 p22_ep500 D0 0.457 best(-1, 0, 0) 0.462
+3237609845 53997 p22_vm_ema_ep600 D0 0.574 best(-1, 0, 0) 0.575
+3237609845 53997 p22_vm_ema_ep2800 D0 0.615 best(-1, 0, 0) 0.615
+3237609845 53997 p22_colab_branchema D0 0.612 best(-1, 0, 0) 0.616
+3924902780 53997 p22_ep500 D0 0.481 best(0, 0, -1) 0.510
+3924902780 53997 p22_vm_ema_ep600 D0 0.547 best(-1, 0, 0) 0.557
+3924902780 53997 p22_vm_ema_ep2800 D0 0.586 best(-1, 0, 0) 0.595
+3924902780 53997 p22_colab_branchema D0 0.600 best(-1, 0, 0) 0.607
+3939111351 53997 p22_ep500 D0 0.508 best(-1, 0, 0) 0.509
+3939111351 53997 p22_vm_ema_ep600 D0 0.583 best(-1, 0, 0) 0.583
+3939111351 53997 p22_vm_ema_ep2800 D0 0.581 best(0, 0, -1) 0.591
+3939111351 53997 p22_colab_branchema D0 0.534 best(1, 1, 1) 0.544
+3978531923 53997 p22_ep500 D0 0.390 best(-1, 0, 0) 0.391
+3978531923 53997 p22_vm_ema_ep600 D0 0.478 best(0, 0, 0) 0.478
+3978531923 53997 p22_vm_ema_ep2800 D0 0.487 best(-1, 0, 0) 0.487
+3978531923 53997 p22_colab_branchema D0 0.457 best(-1, 0, 0) 0.457
+2544642863 44430 p22_ep500 D0 0.437 best(1, 1, 1) 0.467
+2544642863 44430 p22_vm_ema_ep600 D0 0.433 best(1, 1, 1) 0.474
+2544642863 44430 p22_vm_ema_ep2800 D0 0.423 best(1, 1, 1) 0.478
+2544642863 44430 p22_colab_branchema D0 0.438 best(1, 1, 1) 0.474
+2626593634 44430 p22_ep500 D0 0.368 best(1, 1, 1) 0.390
+2626593634 44430 p22_vm_ema_ep600 D0 0.360 best(1, 1, 1) 0.389
+2626593634 44430 p22_vm_ema_ep2800 D0 0.312 best(1, 1, 1) 0.364
+2626593634 44430 p22_colab_branchema D0 0.303 best(1, 1, 1) 0.343
+2770853879 44430 p22_ep500 D0 0.332 best(1, 1, 1) 0.380
+2770853879 44430 p22_vm_ema_ep600 D0 0.310 best(1, 1, 1) 0.350
+2770853879 44430 p22_vm_ema_ep2800 D0 0.306 best(1, 1, 1) 0.351
+2770853879 44430 p22_colab_branchema D0 0.322 best(1, 1, 1) 0.353
+3545147380 44430 p22_ep500 D0 0.536 best(1, 1, 1) 0.549
+3545147380 44430 p22_vm_ema_ep600 D0 0.548 best(1, 1, 1) 0.581
+3545147380 44430 p22_vm_ema_ep2800 D0 0.552 best(1, 1, 1) 0.595
+3545147380 44430 p22_colab_branchema D0 0.499 best(1, 1, 1) 0.567
+3931084502 44430 p22_ep500 D0 0.301 best(1, 1, 1) 0.321
+3931084502 44430 p22_vm_ema_ep600 D0 0.290 best(1, 1, 1) 0.307
+3931084502 44430 p22_vm_ema_ep2800 D0 0.310 best(1, 1, 1) 0.332
+3931084502 44430 p22_colab_branchema D0 0.283 best(1, 1, 1) 0.289
+4125736882 44430 p22_ep500 D0 0.224 best(1, 1, 1) 0.275
+4125736882 44430 p22_vm_ema_ep600 D0 0.193 best(1, 1, 1) 0.238
+4125736882 44430 p22_vm_ema_ep2800 D0 0.181 best(1, 1, 1) 0.222
+4125736882 44430 p22_colab_branchema D0 0.217 best(1, 1, 1) 0.249
+489804959 44430 p22_ep500 D0 0.361 best(-1, 0, -1) 0.386
+489804959 44430 p22_vm_ema_ep600 D0 0.361 best(1, 1, 1) 0.384
+489804959 44430 p22_vm_ema_ep2800 D0 0.375 best(1, 1, 1) 0.397
+489804959 44430 p22_colab_branchema D0 0.366 best(1, 1, 1) 0.378
+572077733 44430 p22_ep500 D0 0.161 best(1, 1, 1) 0.211
+572077733 44430 p22_vm_ema_ep600 D0 0.132 best(1, 1, 1) 0.172
+572077733 44430 p22_vm_ema_ep2800 D0 0.147 best(1, 1, 1) 0.187
+572077733 44430 p22_colab_branchema D0 0.132 best(1, 1, 1) 0.173
+948300397 44430 p22_ep500 D0 0.499 best(1, 1, 1) 0.570
+948300397 44430 p22_vm_ema_ep600 D0 0.482 best(1, 1, 1) 0.569
+948300397 44430 p22_vm_ema_ep2800 D0 0.429 best(1, 1, 1) 0.565
+948300397 44430 p22_colab_branchema D0 0.464 best(1, 1, 1) 0.515
+# summary per model and scroll: volumes with best offset (+1,+1,+1) / zero, distinct best offsets, mean D0 -> mean best
+# p22_ep500 scroll 44430: 9 volumes; best (+1,+1,+1) on 8, zero on 0; 2 distinct best offsets; mean voxel Dice 0.358 -> 0.394 (gain +0.037)
+# p22_ep500 scroll 53997: 13 volumes; best (+1,+1,+1) on 1, zero on 2; 8 distinct best offsets; mean voxel Dice 0.485 -> 0.504 (gain +0.019)
+# p22_vm_ema_ep600 scroll 44430: 9 volumes; best (+1,+1,+1) on 9, zero on 0; 1 distinct best offsets; mean voxel Dice 0.345 -> 0.385 (gain +0.040)
+# p22_vm_ema_ep600 scroll 53997: 13 volumes; best (+1,+1,+1) on 2, zero on 4; 6 distinct best offsets; mean voxel Dice 0.555 -> 0.568 (gain +0.013)
+# p22_vm_ema_ep2800 scroll 44430: 9 volumes; best (+1,+1,+1) on 9, zero on 0; 1 distinct best offsets; mean voxel Dice 0.337 -> 0.388 (gain +0.051)
+# p22_vm_ema_ep2800 scroll 53997: 13 volumes; best (+1,+1,+1) on 3, zero on 2; 5 distinct best offsets; mean voxel Dice 0.569 -> 0.593 (gain +0.024)
+# p22_colab_branchema scroll 44430: 9 volumes; best (+1,+1,+1) on 9, zero on 0; 1 distinct best offsets; mean voxel Dice 0.336 -> 0.371 (gain +0.035)
+# p22_colab_branchema scroll 53997: 13 volumes; best (+1,+1,+1) on 4, zero on 2; 4 distinct best offsets; mean voxel Dice 0.548 -> 0.583 (gain +0.035)

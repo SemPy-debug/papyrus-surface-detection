@@ -1,0 +1,13 @@
+{
+ "summary": {
+  "folder": "/root/vesuvius-work/data/organizer106_reportonly",
+  "volumes": 106,
+  "sha256sums_txt_sha256": "8e25400e8d4e030813da1556df0d2437ada780c4ef67f51a91b5b2ef91d4215f",
+  "readme_txt_sha256": "e7c3d79299d7b1fec091f3df4652e33041ca62a14f516ec6bc87f568ebc8535d",
+  "verified_against_sha256sums": true,
+  "first": "sample_00807",
+  "last": "sample_00916",
+  "image_bytes": 3520466057
+ },
+ "readme": "REPORT-ONLY DATA. 106 labelled organizer volumes sample_00807-00916 from the public bucket\nhf://buckets/scrollprize/datasets/surfaces/kaggle (downloaded 4 Dec 2026). Not used for training, tuning or any\nselection; scored once after the 5 Dec 13:00 freeze for the frozen packages and the public M7 checkpoint.\n"
+}

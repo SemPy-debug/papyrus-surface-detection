@@ -1,0 +1,132 @@
+1 GPU(s); 1 shard(s); 535 min left
+shard 0: sample_00807 52.0s mirror=True (1/106)
+shard 0: sample_00808 45.2s mirror=True (2/106)
+shard 0: sample_00809 45.2s mirror=True (3/106)
+shard 0: sample_00810 45.2s mirror=True (4/106)
+shard 0: sample_00811 45.2s mirror=True (5/106)
+shard 0: sample_00812 45.6s mirror=True (6/106)
+shard 0: sample_00813 45.6s mirror=True (7/106)
+shard 0: sample_00814 45.8s mirror=True (8/106)
+shard 0: sample_00815 46.0s mirror=True (9/106)
+shard 0: sample_00816 45.5s mirror=True (10/106)
+shard 0: sample_00817 45.2s mirror=True (11/106)
+shard 0: sample_00818 45.6s mirror=True (12/106)
+shard 0: sample_00819 43.9s mirror=True (13/106)
+shard 0: sample_00820 42.7s mirror=True (14/106)
+shard 0: sample_00821 43.1s mirror=True (15/106)
+shard 0: sample_00822 42.9s mirror=True (16/106)
+shard 0: sample_00823 43.1s mirror=True (17/106)
+shard 0: sample_00824 43.0s mirror=True (18/106)
+shard 0: sample_00826 43.4s mirror=True (19/106)
+shard 0: sample_00827 43.2s mirror=True (20/106)
+shard 0: sample_00828 43.0s mirror=True (21/106)
+shard 0: sample_00829 43.1s mirror=True (22/106)
+shard 0: sample_00830 43.1s mirror=True (23/106)
+shard 0: sample_00831 42.9s mirror=True (24/106)
+shard 0: sample_00832 43.1s mirror=True (25/106)
+shard 0: sample_00833 43.1s mirror=True (26/106)
+shard 0: sample_00834 43.1s mirror=True (27/106)
+shard 0: sample_00835 42.9s mirror=True (28/106)
+shard 0: sample_00836 43.0s mirror=True (29/106)
+shard 0: sample_00837 43.0s mirror=True (30/106)
+shard 0: sample_00838 43.3s mirror=True (31/106)
+shard 0: sample_00839 43.0s mirror=True (32/106)
+shard 0: sample_00840 42.9s mirror=True (33/106)
+shard 0: sample_00841 43.1s mirror=True (34/106)
+shard 0: sample_00842 43.1s mirror=True (35/106)
+shard 0: sample_00843 43.2s mirror=True (36/106)
+shard 0: sample_00844 42.9s mirror=True (37/106)
+shard 0: sample_00845 43.1s mirror=True (38/106)
+shard 0: sample_00846 42.9s mirror=True (39/106)
+shard 0: sample_00847 42.9s mirror=True (40/106)
+shard 0: sample_00848 43.2s mirror=True (41/106)
+shard 0: sample_00850 42.9s mirror=True (42/106)
+shard 0: sample_00851 43.0s mirror=True (43/106)
+shard 0: sample_00852 43.2s mirror=True (44/106)
+shard 0: sample_00853 42.9s mirror=True (45/106)
+shard 0: sample_00854 33.9s mirror=True (46/106)
+shard 0: sample_00856 42.8s mirror=True (47/106)
+shard 0: sample_00857 42.6s mirror=True (48/106)
+shard 0: sample_00858 42.8s mirror=True (49/106)
+shard 0: sample_00859 42.8s mirror=True (50/106)
+shard 0: sample_00860 42.8s mirror=True (51/106)
+shard 0: sample_00861 42.8s mirror=True (52/106)
+shard 0: sample_00862 42.8s mirror=True (53/106)
+shard 0: sample_00863 42.8s mirror=True (54/106)
+shard 0: sample_00864 42.8s mirror=True (55/106)
+shard 0: sample_00865 43.6s mirror=True (56/106)
+shard 0: sample_00866 43.1s mirror=True (57/106)
+shard 0: sample_00867 43.1s mirror=True (58/106)
+shard 0: sample_00868 43.3s mirror=True (59/106)
+shard 0: sample_00869 42.8s mirror=True (60/106)
+shard 0: sample_00870 43.0s mirror=True (61/106)
+shard 0: sample_00871 43.1s mirror=True (62/106)
+shard 0: sample_00872 43.2s mirror=True (63/106)
+shard 0: sample_00873 42.9s mirror=True (64/106)
+shard 0: sample_00874 43.3s mirror=True (65/106)
+shard 0: sample_00875 44.3s mirror=True (66/106)
+shard 0: sample_00877 43.7s mirror=True (67/106)
+shard 0: sample_00878 45.1s mirror=True (68/106)
+shard 0: sample_00879 44.9s mirror=True (69/106)
+shard 0: sample_00880 44.5s mirror=True (70/106)
+shard 0: sample_00881 18.6s mirror=True (71/106)
+shard 0: sample_00882 18.5s mirror=True (72/106)
+shard 0: sample_00883 18.3s mirror=True (73/106)
+shard 0: sample_00884 18.8s mirror=True (74/106)
+shard 0: sample_00885 45.6s mirror=True (75/106)
+shard 0: sample_00886 45.6s mirror=True (76/106)
+shard 0: sample_00887 45.4s mirror=True (77/106)
+shard 0: sample_00888 45.5s mirror=True (78/106)
+shard 0: sample_00889 52.9s mirror=True (79/106)
+shard 0: sample_00890 90.6s mirror=True (80/106)
+shard 0: sample_00891 85.1s mirror=True (81/106)
+shard 0: sample_00892 90.0s mirror=True (82/106)
+shard 0: sample_00893 88.4s mirror=True (83/106)
+shard 0: sample_00894 90.5s mirror=True (84/106)
+shard 0: sample_00895 90.1s mirror=True (85/106)
+shard 0: sample_00896 90.0s mirror=True (86/106)
+shard 0: sample_00897 89.3s mirror=True (87/106)
+shard 0: sample_00898 90.0s mirror=True (88/106)
+shard 0: sample_00899 88.1s mirror=True (89/106)
+shard 0: sample_00900 90.9s mirror=True (90/106)
+shard 0: sample_00901 87.8s mirror=True (91/106)
+shard 0: sample_00902 88.3s mirror=True (92/106)
+shard 0: sample_00903 89.1s mirror=True (93/106)
+shard 0: sample_00904 89.0s mirror=True (94/106)
+shard 0: sample_00905 90.1s mirror=True (95/106)
+shard 0: sample_00906 89.9s mirror=True (96/106)
+shard 0: sample_00907 92.3s mirror=True (97/106)
+shard 0: sample_00908 87.8s mirror=True (98/106)
+shard 0: sample_00909 90.6s mirror=True (99/106)
+shard 0: sample_00910 89.0s mirror=True (100/106)
+shard 0: sample_00911 90.7s mirror=True (101/106)
+shard 0: sample_00912 88.1s mirror=True (102/106)
+shard 0: sample_00913 91.2s mirror=True (103/106)
+shard 0: sample_00914 88.7s mirror=True (104/106)
+shard 0: sample_00915 91.5s mirror=True (105/106)
+shard 0: sample_00916 88.4s mirror=True (106/106)
+submission.zip: 106 masks, 106 with mirroring, 0 empty fallbacks
+106 cases written to submission.zip
+	Command being timed: "python -B code/stage_private_sheet.py replay --out /root/vesuvius-work/kaggle-test/stage-p1all-1205 --input /root/vesuvius-work/ext106/p1all-1205/in --output /root/vesuvius-work/ext106/p1all-1205/out --no-install"
+	User time (seconds): 3754.31
+	System time (seconds): 2342.39
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:36:53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6563320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 56614656
+	Voluntary context switches: 821984
+	Involuntary context switches: 136093
+	Swaps: 0
+	File system inputs: 2720
+	File system outputs: 6545400
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

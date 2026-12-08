@@ -1,0 +1,40 @@
+{
+  "label": "m7only-1204b",
+  "archive_sha256": "1b3792c59bcbefb272adb578f9b5087f8232dab7ea954c383e9ac785e2f89ae3",
+  "member_inventory_sha256": "164cab5129afb5ddbff5ac1556d57524ec294894c5c00a0d0b18fc2d27d23662",
+  "archive_bytes": 445465393,
+  "notebook_sha256": "87733cc17d7a81794a7008c4525ab5a86fe047f5d84f7a938ec2d6636736919f",
+  "recipe": {
+    "schema": 1,
+    "models": [
+      {
+        "dir": "weights/model_1",
+        "fold": "0",
+        "checkpoint": "checkpoint.pth",
+        "weight": 1.0,
+        "trained_with": "nnUNetTrainer_4000epochs",
+        "configuration": "3d_fullres",
+        "epoch": 4000,
+        "source_sha256": "17465b77591b794638e671f1a9f79c4cf1e79821f302e6fc235e3725e5da7d7e"
+      }
+    ],
+    "mirror": false,
+    "step": 0.5,
+    "postprocess": {
+      "t_high": 0.5,
+      "t_low": 0.3,
+      "min_size": 2000,
+      "plane_fill": false,
+      "plane_tile": 64,
+      "plane_max_hole": 400,
+      "plane_min_prob": 0.0,
+      "fill3d": false,
+      "plug6": false,
+      "median_iter": 15,
+      "lut_plug": true,
+      "dust_after": 2000
+    },
+    "label": "m7only-1204b"
+  },
+  "credit": "The model is surface_m7_nnunet (public checkpoint, Apache-2.0), the nnU-Net component (internally m7) of the 1st-place solution of the Kaggle Vesuvius Challenge - Surface Detection: it was trained by the 1st-place team, and all credit for it goes to them (model card under licenses/)."
+}

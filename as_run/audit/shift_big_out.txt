@@ -1,0 +1,3 @@
+# shift_big.py, re-run on 4 Dec 2026 at about 16:40 CET with the same inputs (the original run printed to the console only)
+4125736882 p22_vm_ema_ep2800 zero 0.180 y-4:0.046 y-3:0.067 y-2:0.096 y-1:0.134 y+0:0.180 y+1:0.232 y+2:0.281 y+3:0.316 y+4:0.329 diag-4:0.066 diag-3:0.085 diag-2:0.111 diag-1:0.143 diag+0:0.180 diag+1:0.221 diag+2:0.258 diag+3:0.289 diag+4:0.309 | best ('y', 4) 0.329
+2626593634 p22_vm_ema_ep2800 zero 0.312 y-4:0.079 y-3:0.115 y-2:0.169 y-1:0.238 y+0:0.312 y+1:0.369 y+2:0.394 y+3:0.378 y+4:0.326 diag-4:0.104 diag-3:0.144 diag-2:0.192 diag-1:0.250 diag+0:0.312 diag+1:0.365 diag+2:0.396 diag+3:0.392 diag+4:0.355 | best ('x', 4) 0.404

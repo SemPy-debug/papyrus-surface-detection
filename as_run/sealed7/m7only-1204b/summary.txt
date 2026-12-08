@@ -1,0 +1,2 @@
+AUDIT7 m7only-1204b raw 0.648418 closed 0.639666 [in-sample: contains the public M7 checkpoint]
+m7only-1204b SEALED REF in-sample n=7 raw v15 0.648418 topo 0.379048 sdice 0.925244 voi 0.602481 | closed v15 0.639666 topo 0.368954 sdice 0.925164 voi 0.586207 | asset 1b3792c59bcbefb2 | 2026-12-05T13:43:01Z

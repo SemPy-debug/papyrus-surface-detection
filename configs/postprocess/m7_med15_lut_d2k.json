@@ -1,0 +1,14 @@
+{
+  "t_high": 0.5,
+  "t_low": 0.3,
+  "min_size": 2000,
+  "plane_fill": false,
+  "plane_tile": 64,
+  "plane_max_hole": 400,
+  "plane_min_prob": 0.0,
+  "fill3d": false,
+  "plug6": false,
+  "median_iter": 15,
+  "lut_plug": true,
+  "dust_after": 2000
+}

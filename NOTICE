@@ -1,0 +1,66 @@
+Papyrus surface detection with a self-trained nnU-Net
+Copyright 2026 Dr. Dipl.-Ing. Seraphim Amvrazis
+
+The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE). It builds on the
+third-party work listed below. Nothing listed here is redistributed in this repository unless stated.
+
+1. nnU-Net v2 (https://github.com/MIC-DKFZ/nnUNet), version 2.8.1, Apache License 2.0, Copyright German Cancer
+   Research Center (DKFZ), Division of Medical Image Computing. Installed as a dependency; the trainers in
+   nnunet_comparison/trainers subclass nnUNetTrainer, and train/setup_env.sh adds a small import shim to the installed
+   package. The private Kaggle input bundles nnU-Net wheels with nnU-Net's licence (licenses/nnU-Net-Apache-2.0.txt).
+   The libraries dynamic-network-architectures, batchgenerators, batchgeneratorsv2 and acvl-utils (MIC-DKFZ) are
+   Apache License 2.0 as well.
+   Isensee, F., Jaeger, P. F., Kohl, S. A. A., Petersen, J., Maier-Hein, K. H. nnU-Net: a self-configuring method for
+   deep learning-based biomedical image segmentation. Nature Methods 18, 203-211 (2021).
+   Isensee, F. et al. nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation. MICCAI 2024
+   (the residual-encoder ResEnc-L configuration).
+
+2. OpenMind / SSL3D masked-autoencoder checkpoint of ResEnc-L
+   (https://huggingface.co/MIC-DKFZ/SSL3D-checkpoints, file ResEnc-L/DKFZ_MAE/DKFZ_MAE_ResEncL.pth,
+   SHA-256 2703b81cb77d07260d6d06655426d3a61b7b4405a6a74947ae2b7a9c86cb2291), Creative Commons Attribution 4.0
+   (CC-BY-4.0), MIC-DKFZ. It initialises the encoder of every model trained here (SHEET_PRETRAINED); the trained
+   weights are derived from it. Not redistributed in this repository.
+   Wald, T. et al. An OpenMind for 3D medical vision self-supervised learning. arXiv:2412.17041.
+   Wald, T. et al. Revisiting MAE pre-training for 3D medical image segmentation. CVPR 2025.
+
+3. 2x2x2 plug lookup table of the 1st-place solution (Vesuvius Team: Tony Li, OzanM., Yiheng Wang, PaulG.),
+   reproduced in nnunet_comparison/plug_lut.py. Source: Kaggle notebook
+   tonylica/nnunet-4-model-7-5-2-1-final-submit-so-long (version 2), function create_plug_lut, Apache License 2.0
+   (Kaggle's default notebook licence).
+
+4. M7 checkpoint (https://huggingface.co/scrollprize/surface_m7_nnunet, revision
+   cd83ccf7e1d58b70bd9074a9a7e158cd2c894f20), Apache License 2.0: the nnU-Net component of the 1st-place solution,
+   published by the Vesuvius Challenge (Scroll Prize). Used as a reference model, for screening post-processing and
+   in a credited fused package (M7 fused with our own model) that was prepared but not submitted; never part of
+   any submitted package.
+   nnunet_comparison/m7_stage.py downloads it at the pinned revision and checks SHA-256 hashes. Its model card is
+   included as third_party/surface_m7_nnunet/README.md and travels under licenses/ with any package that contains M7.
+   The weights are not redistributed in this repository.
+
+5. Global and local sheet interpolation of the 2nd-place solution (Marius Heuser and Duong Nguyen): Kaggle notebooks
+   mariusheuser/interference-with-global-interpolation ("Interference with global interpolation", version 300668972)
+   and mariusheuser/local-interpolation-interference (kernel 110837702), Apache License 2.0 (Kaggle's default
+   notebook licence). Run from pinned copies, checked by SHA-256, in the tests of Sections 5.5 and 5.6 of the white
+   paper (the Section 5.6 scripts are in as_run/weekend/scripts); never part of a submitted package. The notebooks
+   are not redistributed in this repository.
+
+6. Competition data: Vesuvius Challenge - Surface Detection (Kaggle). The CT volumes and labels are not included;
+   they are used under the competition rules and the Vesuvius Challenge data terms (https://dl.ash2txt.org/LICENSE.txt).
+   Parsons, S. et al. EduceLab-Scrolls: Verifiable recovery of text from Herculaneum papyri using X-ray CT.
+   arXiv:2304.02084.
+   The hole-filled label variant (tools/make_closed_labels.py, tools/close_preprocessed_seg.py) approximates the
+   organizers' re-issue of the test labels without the porous holes (Kaggle discussion 672634) with a binary closing
+   with the full 3x3x3 structuring element, 1 iteration, which participants proposed in discussion 671160 (comments
+   3399990 and 3404221); the organizers' own fix was a minimal repair guided by Betti numbers (discussion 672996).
+   Fine-tuning on training labels processed like the test labels follows the 7th-place solution.
+
+7. Official metric: Kaggle dataset sohier/vesuvius-metric-resources, version 15 (topological-metrics-kaggle with the
+   Betti-Matching-3D extension). tools/setup_metric_resources.py downloads it and checks every file against
+   tools/setup_metric_v15.sha256; scrollsurf/evaluate.py calls it unchanged. Not redistributed; see the dataset for its
+   terms.
+
+8. Python dependencies (requirements.txt, requirements-metric.txt, kaggle/wheelhouse/), each under its own licence,
+   among them PyTorch, NumPy, SciPy, scikit-image, tifffile, imagecodecs and blosc2 (BSD-style), timm and SimpleITK
+   (Apache License 2.0), einops and filelock (MIT), and connected-components-3d (LGPL-3.0-or-later, used unmodified
+   as a library). None of them is included in this repository; the private Kaggle input bundles the wheels listed in
+   kaggle/wheelhouse/nnunet-wheelhouse.json.

@@ -1,0 +1,43 @@
+# weights/SHA256SUMS — checksums of the model files of the four packages (5 and 6 Dec 2026). The weights are not
+# tracked in git (see .gitignore); they are distributed separately: the delivery folder's checkpoints/, in this
+# layout (on the VM /root/vesuvius-work/final-delivery/checkpoints). Check with
+#   cd weights && sha256sum -c SHA256SUMS
+# Layout: one nnU-Net results folder per model, as tools/stage_private_sheet.py expects (plans.json, dataset.json,
+# fold_N/<checkpoint>), under the last three parts of its training path (the relocation rule of scripts/testkit.py).
+# plans.json holds every configuration (3d_fullres, 3d_fullres_192 and 3d_fullres_256b1), so all folders carry
+# the same file.
+
+# Package 1 = p1all-1205 (own models only): 128^3 avg5_128 (fold 1) + 192^3 ft192all wise50 (fold 2), 0.5 / 0.5
+e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727  results-final/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres/fold_1/avg5_128.pth
+d93eec988c632fb170a59c8a8c94470a4a96fc53c4ee9999796a02df98dfad26  results-final/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres/plans.json
+174e3f3c92a58f3b31ed6350313c6c6687f31000fc0612b5099958d7442f812c  results-final/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres/dataset.json
+b7a017dfa582d8493f263b7884493f290ba7f60238b1c089cc21b8bfc94502c3  results-ft192all/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/fold_2/wise50.pth
+d93eec988c632fb170a59c8a8c94470a4a96fc53c4ee9999796a02df98dfad26  results-ft192all/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/plans.json
+174e3f3c92a58f3b31ed6350313c6c6687f31000fc0612b5099958d7442f812c  results-ft192all/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/dataset.json
+43c7c986ae69e5f49b0abcb5816a2c37c4615bea3c9471149eea69a11f5defdd  kaggle/package1/vesuvius-sheet-assets.zip
+
+# Package 2 = p1-1205 (own models only): 128^3 avg5_128 (as above) + 192^3 ft192 wise50 (fold 1), 0.5 / 0.5
+239fef61cb828ebb2dc32f67d83a8695aa68d573632ddbd0a3f021e23dd254db  results-ft192/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/fold_1/wise50.pth
+d93eec988c632fb170a59c8a8c94470a4a96fc53c4ee9999796a02df98dfad26  results-ft192/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/plans.json
+174e3f3c92a58f3b31ed6350313c6c6687f31000fc0612b5099958d7442f812c  results-ft192/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/dataset.json
+3cc591a864359d73d88e2b1a4fc95ccc6804ff72ab5d37b65f04ff65d6529734  kaggle/package2/vesuvius-sheet-assets.zip
+
+# Package 4 = p4-1206 (own models only): 128^3 avg5_128 (as above) + 256^3 ft256 wise50 (fold 1), 0.5 / 0.5
+8efc556377b622ef81b8839118101b85933f1404bb92130ec489e1be98575c7e  results-ft256/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_256b1/fold_1/wise50.pth
+d93eec988c632fb170a59c8a8c94470a4a96fc53c4ee9999796a02df98dfad26  results-ft256/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_256b1/plans.json
+174e3f3c92a58f3b31ed6350313c6c6687f31000fc0612b5099958d7442f812c  results-ft256/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_256b1/dataset.json
+1177d828a1a71284dbbe62eb290082a85242f82882b7edaa60f3b93aaf080a09  kaggle/package4/vesuvius-sheet-assets.zip
+
+# Package 3 = p3-1205 (own models only; built, not submitted): 128^3 avg5_128 (as above) + 192^3 ft786 wise50 (fold 3), 0.5 / 0.5
+ee373b3eaf0536609d423119b97677c2118087fc46267009ff234a5ea5211d17  results-ft786/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/fold_3/wise50.pth
+d93eec988c632fb170a59c8a8c94470a4a96fc53c4ee9999796a02df98dfad26  results-ft786/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/plans.json
+174e3f3c92a58f3b31ed6350313c6c6687f31000fc0612b5099958d7442f812c  results-ft786/Dataset701_Papyrus/nnUNetTrainerSheetSSL__SheetPlans__3d_fullres_192/dataset.json
+28194a6b6e45bd958656169fb96690384afd8eab12d11c8e7e28077ec13db1b4  kaggle/package3/vesuvius-sheet-assets.zip
+
+# External inputs (fixed; verified 4 Dec 2026)
+# OpenMind / SSL3D MAE ResEnc-L encoder (CC-BY-4.0), huggingface.co/MIC-DKFZ/SSL3D-checkpoints, ResEnc-L/DKFZ_MAE/
+2703b81cb77d07260d6d06655426d3a61b7b4405a6a74947ae2b7a9c86cb2291  external/DKFZ_MAE_ResEncL.pth
+# M7 (Apache-2.0), huggingface.co/scrollprize/surface_m7_nnunet @ cd83ccf7e1d58b70bd9074a9a7e158cd2c894f20
+17465b77591b794638e671f1a9f79c4cf1e79821f302e6fc235e3725e5da7d7e  external/surface_m7_nnunet/fold_0/checkpoint_best.pth
+5358b6973982815b727384d8ed3d6ef86db047c07ff00d85f8ae390f07c49fbc  external/surface_m7_nnunet/plans.json
+19b98ea3ce06e35f45afe0bb256d94f889af6b87a037e7024762c4eb5c3eb15e  external/surface_m7_nnunet/dataset.json

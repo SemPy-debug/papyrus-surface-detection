@@ -1,0 +1,4 @@
+label: p3-1205
+freeze_epoch: 1796472000 (2026-12-05 13:00:00 CET)
+driver_clock: 1796638170 (2026-12-07 11:09:30 CET)
+frozen: listed in <home>/vesuvius-work/scratch/ext106/frozen_packages.txt (sha256 93e59e45ca7f86ac): p3-1205 

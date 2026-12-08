@@ -1,0 +1,7 @@
+package,package_label,labels,n,in_sample,composite,toposcore,surface_dice,voi_score
+P1,p1all-1205,raw,7,no,0.4592,0.1318,0.6461,0.5531
+P1,p1all-1205,hole-filled,7,no,0.4635,0.1310,0.6458,0.5662
+P2,p1-1205,raw,7,no,0.4614,0.1335,0.6499,0.5540
+P2,p1-1205,hole-filled,7,no,0.4646,0.1333,0.6497,0.5634
+M7 (reference),m7only-1204b,raw,7,yes,0.6484,0.3790,0.9252,0.6025
+M7 (reference),m7only-1204b,hole-filled,7,yes,0.6397,0.3690,0.9252,0.5862

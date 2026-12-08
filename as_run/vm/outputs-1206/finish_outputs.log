@@ -1,0 +1,8 @@
+2026-12-06 08:58:58 START finish_outputs: waiting for END run_outputs
+2026-12-06 09:33:29 installed scripts/testkit.py (cf972b7004befd7225ea7cd4f3cdae2e95de052bbecd154122a39f20df46f08a)
+2026-12-06 09:33:29 p3-1205 re-report exit 0 NOT CHECKED (no expected-score file (none))
+2026-12-06 09:36:54 p1all-1205 sheet-wise exit 0 sheet-wise: mean v15 0.545596 (topo 0.2506, sdice 0.7960, voi 0.5481) over 22 CT(s)
+2026-12-06 09:40:24 p4-1206 sheet-wise exit 0 sheet-wise: mean v15 0.538087 (topo 0.2452, sdice 0.7824, voi 0.5448) over 22 CT(s)
+2026-12-06 09:43:53 p1-1205 sheet-wise exit 0 sheet-wise: mean v15 0.532171 (topo 0.2283, sdice 0.7819, voi 0.5429) over 22 CT(s)
+2026-12-06 09:47:26 p3-1205 sheet-wise exit 0 sheet-wise: mean v15 0.553062 (topo 0.2507, sdice 0.8170, voi 0.5483) over 22 CT(s)
+2026-12-06 09:47:26 END finish_outputs

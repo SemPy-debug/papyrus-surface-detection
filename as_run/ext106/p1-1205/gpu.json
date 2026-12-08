@@ -1,0 +1,6 @@
+{
+ "samples": 4447,
+ "peak_replay_mib": 9856,
+ "peak_gpu_total_mib": 34823,
+ "gpu_used_at_start_mib": 24960
+}

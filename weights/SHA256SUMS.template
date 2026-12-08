@@ -1,0 +1,26 @@
+# weights/SHA256SUMS.template — checksums of the model files of the final packages. The weights are not tracked in
+# git (see .gitignore); they are distributed separately (the delivery folder's checkpoints/). After the final choice, copy this
+# file to weights/SHA256SUMS, replace every {{...}} placeholder, delete the unused lines, and check with
+#   cd weights && sha256sum -c SHA256SUMS
+# Layout: one nnU-Net results folder per model, as tools/stage_private_sheet.py expects (plans.json, dataset.json,
+# fold_N/<checkpoint>).
+
+# Package 1 (own models only)
+{{SHA256_MODEL_1_CHECKPOINT}}  {{MODEL_1_FOLDER}}/fold_{{MODEL_1_FOLD}}/{{MODEL_1_CHECKPOINT}}
+{{SHA256_MODEL_1_PLANS}}  {{MODEL_1_FOLDER}}/plans.json
+{{SHA256_MODEL_1_DATASET}}  {{MODEL_1_FOLDER}}/dataset.json
+{{SHA256_MODEL_2_CHECKPOINT}}  {{MODEL_2_FOLDER}}/fold_{{MODEL_2_FOLD}}/{{MODEL_2_CHECKPOINT}}
+{{SHA256_MODEL_2_PLANS}}  {{MODEL_2_FOLDER}}/plans.json
+{{SHA256_MODEL_2_DATASET}}  {{MODEL_2_FOLDER}}/dataset.json
+{{SHA256_PACKAGE_1_ASSET_ZIP}}  kaggle/package1/vesuvius-sheet-assets.zip
+
+# Package 2 ({{P2_DEFINITION}}: a second own-model variant, or own model fused with the credited public M7 checkpoint)
+{{SHA256_PACKAGE_2_ASSET_ZIP}}  kaggle/package2/vesuvius-sheet-assets.zip
+
+# External inputs (fixed; verified 4 Dec 2026)
+# OpenMind / SSL3D MAE ResEnc-L encoder (CC-BY-4.0), huggingface.co/MIC-DKFZ/SSL3D-checkpoints, ResEnc-L/DKFZ_MAE/
+2703b81cb77d07260d6d06655426d3a61b7b4405a6a74947ae2b7a9c86cb2291  external/DKFZ_MAE_ResEncL.pth
+# M7 (Apache-2.0), huggingface.co/scrollprize/surface_m7_nnunet @ cd83ccf7e1d58b70bd9074a9a7e158cd2c894f20
+17465b77591b794638e671f1a9f79c4cf1e79821f302e6fc235e3725e5da7d7e  external/surface_m7_nnunet/fold_0/checkpoint_best.pth
+5358b6973982815b727384d8ed3d6ef86db047c07ff00d85f8ae390f07c49fbc  external/surface_m7_nnunet/plans.json
+19b98ea3ce06e35f45afe0bb256d94f889af6b87a037e7024762c4eb5c3eb15e  external/surface_m7_nnunet/dataset.json

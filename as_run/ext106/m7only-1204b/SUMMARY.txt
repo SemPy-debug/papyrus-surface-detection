@@ -1,0 +1,15 @@
+ext106 real run 'm7only-1204b' (attempt 1): 2026-12-05T20:19:16Z -> 2026-12-05T22:06:55Z
+package: stage /root/vesuvius-work/kaggle-test/stage-m7only-1204b archive sha256 1b3792c59bcbefb272adb578f9b5087f8232dab7ea954c383e9ac785e2f89ae3
+notebook: # Papyrus sheet surface detection: the public 1st-place nnU-Net checkpoint surface_m7_nnunet (report-only)
+recipe: {"label": "m7only-1204b", "mirror": false, "step": 0.5, "fusion": "prob", "credit": "The model is surface_m7_nnunet (public checkpoint, Apache-2.0), the nnU-Net component (internally m7) of the 1st-place solution of the Kaggle Vesuvius Challenge - Surface Detection: it was trained by the 1st-place team, and all credit for it goes to them (model card under licenses/).", "models": [{"trained_with": "nnUNetTrainer_4000epochs", "configuration": "3d_fullres", "epoch": 4000, "weight": 1.0, "source_sha256": "17465b77591b794638e671f1a9f79c4cf1e79821f302e6fc235e3725e5da7d7e"}], "postprocess_sha1_16": "6d502c4c4f8ef186"}
+data: {"folder": "/root/vesuvius-work/data/organizer106_reportonly", "volumes": 106, "sha256sums_txt_sha256": "8e25400e8d4e030813da1556df0d2437ada780c4ef67f51a91b5b2ef91d4215f", "readme_txt_sha256": "e7c3d79299d7b1fec091f3df4652e33041ca62a14f516ec6bc87f568ebc8535d", "verified_against_sha256sums": true, "first": "sample_00807", "last": "sample_00916", "image_bytes": 3520466057}
+inference: {"cases": 106, "mirror_cases": 0, "empty_fallbacks": 0, "seconds": 2139.6}; GPU: {"samples": 1043, "peak_replay_mib": 12446, "peak_gpu_total_mib": 45540, "gpu_used_at_start_mib": 36477}
+replay: the notebook process network-denied (audit hook of stage_private_sheet.py replay; its launch_sheet.py and inference subprocesses are not covered by the hook), no wheel install
+scorers: {"raw": 4, "closed": 4}
+timing (s): {"setup": 0, "package": 1, "data": 5, "preflight": 87, "inputs": 0, "replay": 2177, "masks": 0, "closed-labels": 142, "score-raw": 2054, "score-closed": 1993}
+MEAN raw    labels over 106 volumes: v15 0.605036  topo 0.363416  sdice 0.862279  voi 0.554896
+MEAN closed labels over 106 volumes: v15 0.606375  topo 0.361346  sdice 0.861904  voi 0.560872
+warnings: none
+label value 2 = ignore: the scorer sets those voxels to background in BOTH prediction and label before topology, surface Dice and VOI (topometrics.leaderboard, ignore_label=2)
+checksums: cd <this folder> && sha256sum -c RESULTS.sha256 (every pulled file except STATUS and run.log); RESULTS_vm_only.sha256 lists the masks and label TIFFs kept on the VM
+status: this summary is written before the seal; the run is complete only if STATUS says complete (written after the checksum lists verify)

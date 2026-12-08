@@ -1,0 +1,151 @@
+{
+  "mode": "SEALED",
+  "label": "p1-1205",
+  "role": "P2",
+  "note": "",
+  "run": "20261205T130127Z",
+  "in_sample": false,
+  "in_sample_basis": null,
+  "started_utc": "2026-12-05T13:22:37Z",
+  "started_local": "2026-12-05T14:22:37+01:00",
+  "command": "<home>/vesuvius-work/scratch/audit7/audit7.sh --p1 <home>/vesuvius-work/kaggle/stage-p1all-1205 p1all-1205 --p2 <home>/vesuvius-work/kaggle/stage-p1-1205 p1-1205 --ref <home>/vesuvius-work/kaggle/stage-m7only-1204b m7only-1204b",
+  "cwd": "<project-drive>",
+  "host": "<host>",
+  "user": "<user>",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU, 617.42",
+  "stage": "<home>/vesuvius-work/kaggle/stage-p1-1205",
+  "asset_zip": "<home>/vesuvius-work/kaggle/stage-p1-1205/dataset/vesuvius-sheet-assets.zip",
+  "asset_zip_sha256": "3cc591a864359d73d88e2b1a4fc95ccc6804ff72ab5d37b65f04ff65d6529734",
+  "asset_zip_bytes": 3104232536,
+  "handoff_label": "p1-1205",
+  "notebook_sha256": "e3c7a808862d87dececf967b3a4db6b8f67c52e4347af7af2a2d92f54dfe4f2a",
+  "member_inventory_sha256": "26ad23289e7799ee473e2b65673d012c6554c0c8d95c3934acf20c1bf5fa6f1d",
+  "recipe": {
+    "schema": 1,
+    "models": [
+      {
+        "dir": "weights/model_1",
+        "fold": "1",
+        "checkpoint": "checkpoint.pth",
+        "weight": 0.5,
+        "trained_with": "nnUNetTrainerSheetSSL",
+        "configuration": "3d_fullres",
+        "epoch": 4000,
+        "source_sha256": "e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727"
+      },
+      {
+        "dir": "weights/model_2",
+        "fold": "1",
+        "checkpoint": "checkpoint.pth",
+        "weight": 0.5,
+        "trained_with": "nnUNetTrainerSheetSSL",
+        "configuration": "3d_fullres_192",
+        "epoch": 250,
+        "source_sha256": "239fef61cb828ebb2dc32f67d83a8695aa68d573632ddbd0a3f021e23dd254db"
+      }
+    ],
+    "mirror": true,
+    "step": 0.5,
+    "postprocess": {
+      "t_high": 0.5,
+      "t_low": 0.3,
+      "min_size": 2000,
+      "plane_fill": false,
+      "plane_tile": 64,
+      "plane_max_hole": 400,
+      "plane_min_prob": 0.0,
+      "fill3d": false,
+      "plug6": false,
+      "dust_conn": 26,
+      "median_iter": 9,
+      "median_k": 14,
+      "lut_plug": true,
+      "dust_after": 2000,
+      "close_r": 0.0,
+      "close_guard": false,
+      "thicken_p": -1.0,
+      "thicken_iter": 1,
+      "thicken_no_merge": true,
+      "split_core": 0.0,
+      "split_min": 2000,
+      "topo_levels": []
+    },
+    "label": "p1-1205"
+  },
+  "credit": null,
+  "checkpoints_sha256": [
+    "239fef61cb828ebb2dc32f67d83a8695aa68d573632ddbd0a3f021e23dd254db",
+    "e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727"
+  ],
+  "weights_key": "239fef61cb828ebb2dc32f67d83a8695aa68d573632ddbd0a3f021e23dd254db+e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727",
+  "frozen_basis": "frozen-packages file <home>/vesuvius-work/scratch/audit7/frozen_packages.tsv (sha256 4090a6c352320ff540a7579dfe97f70144e33e90c96a9d1e535816310117d6e0)",
+  "score_lock_wait_max_s": 7200,
+  "ids": [
+    "535029841",
+    "2517705156",
+    "2669341205",
+    "3049591468",
+    "3060150865",
+    "3866421231",
+    "4107199299"
+  ],
+  "cts": [
+    {
+      "id": "535029841",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/535029841.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/535029841.tif"
+    },
+    {
+      "id": "2517705156",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/2517705156.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/2517705156.tif"
+    },
+    {
+      "id": "2669341205",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/2669341205.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/2669341205.tif"
+    },
+    {
+      "id": "3049591468",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/3049591468.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/3049591468.tif"
+    },
+    {
+      "id": "3060150865",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/3060150865.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/3060150865.tif"
+    },
+    {
+      "id": "3866421231",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/3866421231.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/3866421231.tif"
+    },
+    {
+      "id": "4107199299",
+      "scroll_id": "44430",
+      "split": "val",
+      "image": "<project-drive>/data/full-competition/train_images/4107199299.tif",
+      "label": "<project-drive>/data/full-competition/train_labels/4107199299.tif"
+    }
+  ],
+  "work": "<home>/vesuvius-work/tmp/audit7-work/p1-1205-20261205T130127Z",
+  "tools_sha256": {
+    "tools/stage_private_sheet.py (replay harness)": "24372a43cc784efa91d92f00a12c9ece89c1f09a0a61b3fb4856872805668e54",
+    "scratch/make_closed_labels.py (hole filling)": "6807ef53a4dcfb02e95e3e204427054e5ed4f46f455398afe986916d29b98bdf",
+    "scrollsurf/evaluate.py (official v15 metric adapter)": "4b5757c55bd4bc8cfc1da283710355e744b8409ae8e4744bab022de8df9b656b",
+    "data/vm/primary-vm-reserve.csv (sealed id list)": "34a78c3bd917239fc7e4906477ced150d56d0920aee5a83977dabed3d4a69ea5"
+  },
+  "env": {}
+}

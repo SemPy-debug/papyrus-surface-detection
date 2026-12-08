@@ -1,0 +1,5 @@
+p1all-1205   # P1, frozen Sat 5 Dec
+p1-1205   # P2, frozen Sat 5 Dec
+m7only-1204b   # M7, report-only
+p3-1205   # P3 (ft786), built Sat 5 Dec 23:26, not submitted; report-only run after the package-4 decision (R8)
+p4-1206   # P4 (ft256), built Sun 6 Dec 07:06; report-only run after the package-4 decision (R8)

@@ -1,0 +1,5 @@
+# ct_under.py 2626593634 DZ,DY,DX, re-run on 4 Dec 2026 at about 16:40 CET with the same inputs (the original run printed to the console only)
+2626593634 ct dtype uint8 mean CT: known 77.3 | label 97.0 | m7 97.5 | ours 91.6 | ours shifted(1, 1, 1) 95.0 | label-only-not-ours 95.3 | ours-not-label 87.8
+2626593634 ct dtype uint8 mean CT: known 77.3 | label 97.0 | m7 97.5 | ours 91.6 | ours shifted(0, 0, 4) 97.6 | label-only-not-ours 95.3 | ours-not-label 87.8
+2626593634 ct dtype uint8 mean CT: known 77.3 | label 97.0 | m7 97.5 | ours 91.6 | ours shifted(2, 2, 2) 97.2 | label-only-not-ours 95.3 | ours-not-label 87.8
+2626593634 ct dtype uint8 mean CT: known 77.3 | label 97.0 | m7 97.5 | ours 91.6 | ours shifted(0, 2, 0) 97.9 | label-only-not-ours 95.3 | ours-not-label 87.8

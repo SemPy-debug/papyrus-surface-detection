@@ -1,0 +1,26 @@
+2026-12-06 10:35:10 START p1all-1205 (package 1) archive sha256 OK 43c7c986ae69e5f49b0abcb5816a2c37c4615bea3c9471149eea69a11f5defdd
+2026-12-06 10:59:49 p1all-1205 test_model.sh exit 0 (== test_model.sh: PASS)
+mask 1108059824.tif: 277 of 32768000 voxels differ
+mask 1176487902.tif: 388 of 32768000 voxels differ
+mask 1240194203.tif: 182 of 32768000 voxels differ
+mask 1341999317.tif: 416 of 32768000 voxels differ
+mask 1642047701.tif: 304 of 32768000 voxels differ
+mask 2544642863.tif: 74 of 16777216 voxels differ
+mask 2626593634.tif: 101 of 16777216 voxels differ
+mask 2770853879.tif: 321 of 32768000 voxels differ
+mask 2808420551.tif: 428 of 32768000 voxels differ
+mask 2813533679.tif: 305 of 32768000 voxels differ
+mask 3090197578.tif: 574 of 32768000 voxels differ
+mask 3237609845.tif: 495 of 32768000 voxels differ
+mask 3545147380.tif: 61 of 16777216 voxels differ
+mask 3924902780.tif: 688 of 32768000 voxels differ
+mask 3931084502.tif: 271 of 32768000 voxels differ
+mask 3939111351.tif: 519 of 32768000 voxels differ
+mask 3978531923.tif: 316 of 32768000 voxels differ
+mask 4125736882.tif: 215 of 32768000 voxels differ
+mask 489804959.tif: 245 of 32768000 voxels differ
+mask 572077733.tif: 420 of 32768000 voxels differ
+mask 850790699.tif: 195 of 32768000 voxels differ
+mask 948300397.tif: 30 of 16777216 voxels differ
+MASKS archive run vs 5 Dec run: 0 of 22 identical; 6825 of 656932864 voxels differ in all
+2026-12-06 10:59:54 END p1all-1205

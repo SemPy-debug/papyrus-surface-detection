@@ -1,0 +1,12 @@
+2026-12-06 08:20:31 START run_outputs (repo /root/vesuvius-work/final-test-1206/repo, python /root/vesuvius-work/venv/bin/python)
+2026-12-06 08:20:34 p4-1206 (P4) archive sha256 OK 1177d828a1a71284dbbe62eb290082a85242f82882b7edaa60f3b93aaf080a09
+2026-12-06 08:43:34 p4-1206 test_model.sh exit 1 (== test_model.sh: FAIL)
+wrote 44 rows to /root/vesuvius-work/final-test-1206/p4-1206/expected_scores.csv
+2026-12-06 08:43:35 p4-1206 comparison with the deciding validation scores: exit 1 (FAIL)
+2026-12-06 08:43:38 p1-1205 (P2) archive sha256 OK 3cc591a864359d73d88e2b1a4fc95ccc6804ff72ab5d37b65f04ff65d6529734
+2026-12-06 09:08:16 p1-1205 test_model.sh exit 1 (== test_model.sh: FAIL)
+wrote 44 rows to /root/vesuvius-work/final-test-1206/p1-1205/expected_scores.csv
+2026-12-06 09:08:16 p1-1205 comparison with the deciding validation scores: exit 0 (PASS)
+2026-12-06 09:08:19 p3-1205 (P3) archive sha256 OK 28194a6b6e45bd958656169fb96690384afd8eab12d11c8e7e28077ec13db1b4
+2026-12-06 09:33:21 p3-1205 test_model.sh exit 1 (== test_model.sh: FAIL)
+2026-12-06 09:33:21 END run_outputs

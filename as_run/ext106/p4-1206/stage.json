@@ -1,0 +1,95 @@
+{
+ "stage": "/root/vesuvius-work/kaggle-test/stage-p4-1206",
+ "archive_sha256": "1177d828a1a71284dbbe62eb290082a85242f82882b7edaa60f3b93aaf080a09",
+ "archive_bytes": 3104232538,
+ "notebook_sha256": "6c7d5b70cf9d88ed969e24e589e7e73f61bc771e561ddd16892aa694220eba6c",
+ "handoff_sha256": "0e5b0d05940b81470ae16319061e2e4c88c7c2d7e2721aa85514d35cba7be003",
+ "handoff": {
+  "label": "p4-1206",
+  "archive_sha256": "1177d828a1a71284dbbe62eb290082a85242f82882b7edaa60f3b93aaf080a09",
+  "member_inventory_sha256": "055aa140a34f673b29802212032c9e83392a1f27717ac278faa603319c1b86f6",
+  "archive_bytes": 3104232538,
+  "notebook_sha256": "6c7d5b70cf9d88ed969e24e589e7e73f61bc771e561ddd16892aa694220eba6c",
+  "recipe": {
+   "schema": 1,
+   "models": [
+    {
+     "dir": "weights/model_1",
+     "fold": "1",
+     "checkpoint": "checkpoint.pth",
+     "weight": 0.5,
+     "trained_with": "nnUNetTrainerSheetSSL",
+     "configuration": "3d_fullres",
+     "epoch": 4000,
+     "source_sha256": "e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727"
+    },
+    {
+     "dir": "weights/model_2",
+     "fold": "1",
+     "checkpoint": "checkpoint.pth",
+     "weight": 0.5,
+     "trained_with": "nnUNetTrainerSheetSSL",
+     "configuration": "3d_fullres_256b1",
+     "epoch": 250,
+     "source_sha256": "8efc556377b622ef81b8839118101b85933f1404bb92130ec489e1be98575c7e"
+    }
+   ],
+   "mirror": true,
+   "step": 0.5,
+   "postprocess": {
+    "t_high": 0.5,
+    "t_low": 0.3,
+    "min_size": 2000,
+    "plane_fill": false,
+    "plane_tile": 64,
+    "plane_max_hole": 400,
+    "plane_min_prob": 0.0,
+    "fill3d": false,
+    "plug6": false,
+    "dust_conn": 26,
+    "median_iter": 9,
+    "median_k": 14,
+    "lut_plug": true,
+    "dust_after": 2000,
+    "close_r": 0.0,
+    "close_guard": false,
+    "thicken_p": -1.0,
+    "thicken_iter": 1,
+    "thicken_no_merge": true,
+    "split_core": 0.0,
+    "split_min": 2000,
+    "topo_levels": []
+   },
+   "label": "p4-1206"
+  }
+ },
+ "archive_matches_handoff": true,
+ "notebook_matches_handoff": true,
+ "notebook_title": "# Papyrus sheet surface detection (self-trained nnU-Net ResEnc-L)",
+ "recipe_summary": {
+  "label": "p4-1206",
+  "mirror": true,
+  "step": 0.5,
+  "fusion": "prob",
+  "credit": null,
+  "models": [
+   {
+    "trained_with": "nnUNetTrainerSheetSSL",
+    "configuration": "3d_fullres",
+    "epoch": 4000,
+    "weight": 0.5,
+    "source_sha256": "e08f90c1e9307a3447d1483700624a98ad986289bd7b8baf443865346b4fd727"
+   },
+   {
+    "trained_with": "nnUNetTrainerSheetSSL",
+    "configuration": "3d_fullres_256b1",
+    "epoch": 250,
+    "weight": 0.5,
+    "source_sha256": "8efc556377b622ef81b8839118101b85933f1404bb92130ec489e1be98575c7e"
+   }
+  ],
+  "postprocess_sha1_16": "ab17d425f00dbf8c"
+ },
+ "laptop_archive_sha256": "1177d828a1a71284dbbe62eb290082a85242f82882b7edaa60f3b93aaf080a09",
+ "laptop_matches": true
+}

@@ -1,0 +1,4 @@
+label: m7only-1204b
+freeze_epoch: 1796472000 (2026-12-05 13:00:00 CET)
+driver_clock: 1796501953 (2026-12-05 21:19:13 CET)
+frozen: listed in <home>/vesuvius-work/scratch/ext106/frozen_packages.txt (sha256 d6e7816bda76771b): m7only-1204b 
